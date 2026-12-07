@@ -376,8 +376,8 @@ const DAYS = [
         mapQuery: "Railay Viewpoint, Krabi",
         subs: [
           {
-            name: "Diamond Cave (Optional · Unverified fee)",
-            note: "Short boardwalk cave on Railay East. Entry fee unverified — 40 vs 200 THB reported.",
+            name: "Diamond Cave (Optional · 200 THB)",
+            note: "Short boardwalk cave on Railay East. 200 THB/person for tourists.",
             mapQuery: "Diamond Cave, Railay",
           },
           {
@@ -1032,11 +1032,100 @@ const DAYS = [
   },
 ];
 
+const TAB_ICONS = {
+  fri18: '<path d="M2 13h6l2.5-6h2L11 13h7l2-2h1.5L20 13.5l1.5 2.5H20l-2-2h-7l1.5 6h-2L8 14H2v-1Z" fill="currentColor"/>',
+  sat19: '<path d="M3 16c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0M3 11c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  sun20: '<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  mon21: '<path d="M4 17h16M6 17c1-4 3-7 6-7s5 3 6 7M12 10V5m0 0c-2-1-4 0-5 2m5-2c2-1 4 0 5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  tue22: '<path d="M4 19h16M6 19l6-13 6 13M9.5 14h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  wed23: '<path d="M4 19h16M6 19V9l4-3v13M14 19V5l4 3v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  thu24: '<path d="M7 4h10l-3 7v8M9 19h6M8 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  fri25: '<path d="M2 13h6l2.5-6h2L11 13h7l2-2h1.5L20 13.5l1.5 2.5H20l-2-2h-7l1.5 6h-2L8 14H2v-1Z" fill="currentColor"/>',
+};
+
+function makeTabIcon(dayId) {
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "tab-icon");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = TAB_ICONS[dayId] || TAB_ICONS.sun20;
+  return svg;
+}
+
+const initialHash = window.location.hash.replace("#", "");
 const state = {
-  dayId: "fri18",
+  dayId: DAYS.some((d) => d.id === initialHash) ? initialHash : "fri18",
   stopIndex: 0,
   openStops: new Set([0]),
+  animateDay: true,
 };
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("is-visible"), 1900);
+}
+
+function updateCountdown() {
+  const el = document.getElementById("countdown-pill");
+  if (!el) return;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const start = new Date(2026, 11, 18);
+  const end = new Date(2026, 11, 25);
+  const diff = Math.round((start - today) / 86400000);
+  if (diff > 1) el.textContent = `${diff} days to takeoff · Dec 18–25`;
+  else if (diff === 1) el.textContent = "Tomorrow · Dec 18–25";
+  else if (today <= end) {
+    const dayNum = Math.round((today - start) / 86400000) + 1;
+    el.textContent = `Day ${dayNum} of 8 in Thailand`;
+  } else {
+    el.textContent = "Dec 18–25, 2026 · Completed";
+  }
+}
+
+function initChecklist() {
+  const list = document.getElementById("booking-checklist");
+  const badge = document.getElementById("checklist-progress");
+  if (!list || !badge) return;
+
+  const key = "thailand-2026-checklist-v1";
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(key) || "{}");
+  } catch {
+    saved = {};
+  }
+
+  const items = Array.from(list.querySelectorAll("li[data-check-id]"));
+  const syncBadge = () => {
+    const done = items.filter((li) => li.querySelector("input").checked).length;
+    badge.textContent = `${done} / ${items.length} locked in`;
+    badge.className = done === items.length ? "pill pill-booked" : "pill pill-todo";
+  };
+
+  items.forEach((li) => {
+    const id = li.dataset.checkId;
+    const input = li.querySelector("input");
+    input.checked = Boolean(saved[id]);
+    input.addEventListener("change", () => {
+      saved[id] = input.checked;
+      try {
+        localStorage.setItem(key, JSON.stringify(saved));
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+      syncBadge();
+      if (input.checked) showToast("Marked locked in");
+    });
+  });
+
+  syncBadge();
+}
 
 function currentDay() {
   return DAYS.find((d) => d.id === state.dayId) || DAYS[0];
@@ -1092,15 +1181,18 @@ function renderTabs() {
     btn.dataset.day = day.id;
     btn.setAttribute("aria-selected", day.id === state.dayId ? "true" : "false");
 
+    const top = document.createElement("span");
+    top.className = "tab-top";
     const date = document.createElement("span");
     date.className = "tab-date";
     date.textContent = day.date;
+    top.append(date, makeTabIcon(day.id));
 
     const theme = document.createElement("span");
     theme.className = "tab-theme";
     theme.textContent = day.theme;
 
-    btn.append(date, theme);
+    btn.append(top, theme);
     if (day.chapter === "krabi") krabiGroup.append(btn);
     else bkkGroup.append(btn);
   });
@@ -1206,8 +1298,15 @@ function renderMap(day) {
     path.setAttribute("stroke-linecap", "round");
     path.setAttribute("opacity", b.isReturn ? "0.6" : "0.95");
     if (link.mode === "air") path.setAttribute("stroke-dasharray", "8 7");
-    if (link.mode === "sea") path.setAttribute("stroke-dasharray", "2 7");
+    else if (link.mode === "sea") path.setAttribute("stroke-dasharray", "2 7");
     routeLayer.append(path);
+
+    if (state.animateDay && link.mode === "road") {
+      const length = Math.ceil(path.getTotalLength());
+      path.style.setProperty("--len", String(length));
+      path.style.animationDelay = `${i * 75}ms`;
+      path.classList.add("route-draw");
+    }
 
     if (link.label) {
       const badge = document.createElement("span");
@@ -1267,7 +1366,7 @@ function renderPanel(day) {
   tools.className = "panel-tools";
   const hint = document.createElement("p");
   hint.className = "panel-hint";
-  hint.textContent = "Click any stop or map pin for notes & Google Maps.";
+  hint.textContent = "Hover or click any stop to sync with the map.";
   const toggleBtn = document.createElement("button");
   toggleBtn.type = "button";
   toggleBtn.className = "btn-ghost";
@@ -1277,7 +1376,7 @@ function renderPanel(day) {
   tools.append(hint, toggleBtn);
 
   const list = document.createElement("ol");
-  list.className = "timeline";
+  list.className = `timeline${state.animateDay ? " is-entering" : ""}`;
 
   day.stops.forEach((stop, index) => {
     const isOpen = state.openStops.has(index);
@@ -1285,6 +1384,8 @@ function renderPanel(day) {
 
     const li = document.createElement("li");
     li.className = `stop-card${isOpen ? " is-open" : ""}${isCurrent ? " is-current" : ""}`;
+    li.dataset.hoverStop = String(index);
+    if (state.animateDay) li.style.animationDelay = `${index * 45}ms`;
 
     const trigger = document.createElement("button");
     trigger.type = "button";
@@ -1447,6 +1548,29 @@ function renderPanel(day) {
     pieces.push(note);
   }
 
+  const dayIdx = DAYS.findIndex((d) => d.id === day.id);
+  const stepper = document.createElement("div");
+  stepper.className = "day-stepper";
+  if (dayIdx > 0) {
+    const prev = DAYS[dayIdx - 1];
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "step-btn prev";
+    prevBtn.dataset.stepDay = prev.id;
+    prevBtn.textContent = `← ${prev.date} · ${prev.theme}`;
+    stepper.append(prevBtn);
+  }
+  if (dayIdx < DAYS.length - 1) {
+    const next = DAYS[dayIdx + 1];
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "step-btn next";
+    nextBtn.dataset.stepDay = next.id;
+    nextBtn.textContent = `${next.date} · ${next.theme} →`;
+    stepper.append(nextBtn);
+  }
+  pieces.push(stepper);
+
   panel.replaceChildren(...pieces);
 }
 
@@ -1455,17 +1579,26 @@ function render() {
   renderTabs();
   renderMap(day);
   renderPanel(day);
+  state.animateDay = false;
 }
 
-function selectDay(dayId) {
+function selectDay(dayId, scrollTop) {
   if (!DAYS.some((d) => d.id === dayId) || dayId === state.dayId) return;
   state.dayId = dayId;
   state.stopIndex = 0;
   state.openStops = new Set([0]);
+  state.animateDay = true;
+  if (history.replaceState) {
+    history.replaceState(null, "", `#${dayId}`);
+  }
   render();
   const activeTab = document.querySelector(`.day-tab[data-day="${dayId}"]`);
   if (activeTab) {
     activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+  if (scrollTop) {
+    const rail = document.querySelector(".day-rail-wrap");
+    if (rail) rail.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
@@ -1500,6 +1633,15 @@ function toggleAll() {
   render();
 }
 
+function setHoveredPin(stopIndex) {
+  document.querySelectorAll("#pin-layer .pin.is-hovered").forEach((el) => {
+    el.classList.remove("is-hovered");
+  });
+  if (stopIndex === null) return;
+  const pin = document.querySelector(`#pin-layer .pin[data-stop="${stopIndex}"]`);
+  if (pin) pin.classList.add("is-hovered");
+}
+
 document.getElementById("day-tabs").addEventListener("click", (event) => {
   const tab = event.target.closest("[data-day]");
   if (tab) selectDay(tab.dataset.day);
@@ -1523,14 +1665,43 @@ document.getElementById("pin-layer").addEventListener("click", (event) => {
   if (pin) focusStopFromPin(Number(pin.dataset.stop));
 });
 
-document.getElementById("itinerary").addEventListener("click", (event) => {
+const itineraryEl = document.getElementById("itinerary");
+itineraryEl.addEventListener("click", (event) => {
   if (event.target.closest("a")) return;
   if (event.target.closest("[data-expand]")) {
     toggleAll();
+    return;
+  }
+  const stepBtn = event.target.closest("[data-step-day]");
+  if (stepBtn) {
+    selectDay(stepBtn.dataset.stepDay, true);
     return;
   }
   const trigger = event.target.closest("[data-stop]");
   if (trigger) toggleStop(Number(trigger.dataset.stop));
 });
 
+itineraryEl.addEventListener("mouseover", (event) => {
+  const card = event.target.closest("[data-hover-stop]");
+  setHoveredPin(card ? card.dataset.hoverStop : null);
+});
+
+itineraryEl.addEventListener("mouseleave", () => {
+  setHoveredPin(null);
+});
+
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const value = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast(`Copied ${value}`);
+    } catch {
+      showToast(value);
+    }
+  });
+});
+
+updateCountdown();
+initChecklist();
 render();

@@ -162,6 +162,24 @@ button:focus-visible {
   color: #ffe28a;
 }
 
+.hero-top-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #064e56;
+  background: #ffe08a;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(4, 42, 48, 0.22);
+}
+
 .trip-stamp {
   margin: 0;
   font-family: var(--mono);
@@ -359,6 +377,23 @@ button:focus-visible {
   text-align: center;
 }
 
+.copy-code {
+  border: 1px solid rgba(11, 110, 117, 0.2);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease, border-color 140ms ease;
+}
+
+.copy-code:hover {
+  background: #0b6e75;
+  border-color: #0b6e75;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.copy-code:active {
+  transform: translateY(0);
+}
+
 .base-footnote {
   margin: 10px 0 0;
   padding-top: 8px;
@@ -500,6 +535,25 @@ button:focus-visible {
   background: #ffffff;
 }
 
+.day-tab .tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.day-tab .tab-icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.day-tab[aria-selected="true"] .tab-icon {
+  opacity: 1;
+}
+
 .day-tab .tab-date {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -617,6 +671,25 @@ button:focus-visible {
 .count-badge {
   background: var(--surface-warm);
   color: var(--ink-soft);
+}
+
+.postmark {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1.5px dashed rgba(200, 92, 54, 0.55);
+  color: #c85c36;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(-5deg);
+  transition: transform 220ms ease;
+}
+
+.map-card:hover .postmark {
+  transform: rotate(0deg);
 }
 
 .tide-strip {
@@ -762,8 +835,14 @@ button:focus-visible {
 }
 
 .pin:hover .pin-dot,
-.pin:focus-visible .pin-dot {
-  transform: scale(1.14);
+.pin:focus-visible .pin-dot,
+.pin.is-hovered .pin-dot {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 5px var(--day-soft), 0 6px 16px rgba(15, 48, 52, 0.24);
+}
+
+.pin.is-hovered {
+  z-index: 7;
 }
 
 .pin[aria-current="true"] {
@@ -777,6 +856,54 @@ button:focus-visible {
   background: var(--day);
   color: #ffffff;
   box-shadow: 0 0 0 6px var(--day-soft), 0 6px 16px rgba(15, 48, 52, 0.28);
+}
+
+.pin[aria-current="true"] .pin-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 2px solid var(--day);
+  opacity: 0;
+  animation: pinPulse 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.route-draw {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: drawRoute 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawRoute {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timeline.is-entering .stop-card {
+  animation: cardRise 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .pin-tag {
@@ -1194,6 +1321,128 @@ button:focus-visible {
   box-shadow: 0 4px 12px rgba(145, 92, 34, 0.05);
 }
 
+.day-stepper {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.step-btn:hover {
+  border-color: var(--day);
+  color: var(--day);
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.step-btn.next {
+  margin-left: auto;
+}
+
+/* Interactive Booking Checklist */
+.checklist {
+  list-style: none !important;
+  padding-left: 0 !important;
+  display: grid;
+  gap: 10px !important;
+}
+
+.check-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+}
+
+.check-row input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.check-box {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  background: #ffffff;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.check-row:hover .check-box {
+  border-color: #0b8a64;
+}
+
+.check-row input:focus-visible + .check-box {
+  outline: 2px solid var(--day);
+  outline-offset: 2px;
+}
+
+.check-row input:checked + .check-box {
+  background: #0b8a64;
+  border-color: #0b8a64;
+}
+
+.check-row input:checked + .check-box::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.check-row input:checked ~ .check-copy {
+  opacity: 0.56;
+  text-decoration: line-through;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 60;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #0f3034;
+  color: #fff9ee;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(15, 48, 52, 0.28);
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 /* Reference / Practical Section */
 .reference {
   margin-top: 52px;
@@ -1426,5 +1675,6 @@ button:focus-visible {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

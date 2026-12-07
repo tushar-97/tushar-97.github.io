@@ -1,8 +1,5 @@
 (() => {
   const SPREAD_COUNT = 30;
-  const spreadQuery = window.matchMedia(
-    "(min-width: 768px) and (orientation: landscape), (min-width: 960px)"
-  );
 
   const stageEl = document.getElementById("stage");
   const counterEl = document.getElementById("counter");
@@ -14,10 +11,9 @@
 
   const pad = (n) => String(n).padStart(2, "0");
 
-  // Laptop / landscape: Cover + 30 double-page spreads (31 total)
-  const spreadSlides = [
+  // Single-page album on all devices: Cover + 60 individual pages (61 total)
+  const slides = [
     {
-      type: "single",
       cover: true,
       src: "images/cover.webp",
       w: 1200,
@@ -26,31 +22,14 @@
     },
     ...Array.from({ length: SPREAD_COUNT }, (_, idx) => {
       const n = idx + 1;
-      return {
-        type: "spread",
-        left: `images/spread-${pad(n)}-l.webp`,
-        right: `images/spread-${pad(n)}-r.webp`,
-        altLeft: `Wedding album spread ${n}, left page`,
-        altRight: `Wedding album spread ${n}, right page`,
-      };
-    }),
-  ];
-
-  // Portrait phone: Cover + 60 individual 3:2 pages (61 total)
-  const singleSlides = [
-    spreadSlides[0],
-    ...Array.from({ length: SPREAD_COUNT }, (_, idx) => {
-      const n = idx + 1;
       return [
         {
-          type: "single",
           src: `images/spread-${pad(n)}-l.webp`,
           w: 1800,
           h: 1200,
           alt: `Wedding album page ${n * 2 - 1}`,
         },
         {
-          type: "single",
           src: `images/spread-${pad(n)}-r.webp`,
           w: 1800,
           h: 1200,
@@ -63,14 +42,11 @@
   const preloaded = new Set();
 
   const state = {
-    useSpreads: spreadQuery.matches,
     index: 0,
     zoomed: false,
     panX: 0,
     panY: 0,
   };
-
-  const getSlides = () => (state.useSpreads ? spreadSlides : singleSlides);
 
   function preload(src) {
     if (preloaded.has(src)) return;
@@ -81,17 +57,10 @@
   }
 
   function preloadAround(idx) {
-    const slides = getSlides();
     [-2, -1, 1, 2, 3].forEach((offset) => {
       const i = idx + offset;
       if (i < 0 || i >= slides.length) return;
-      const s = slides[i];
-      if (s.type === "spread") {
-        preload(s.left);
-        preload(s.right);
-      } else {
-        preload(s.src);
-      }
+      preload(slides[i].src);
     });
   }
 
@@ -115,8 +84,7 @@
       card.style.transform = "";
       return;
     }
-    const scale = state.useSpreads ? 2.1 : 2.2;
-    card.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${scale})`;
+    card.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(2.2)`;
   }
 
   function toggleZoom() {
@@ -128,7 +96,6 @@
   }
 
   function render(direction = "jump") {
-    const slides = getSlides();
     state.index = Math.max(0, Math.min(state.index, slides.length - 1));
     state.zoomed = false;
     state.panX = 0;
@@ -139,39 +106,17 @@
     const card = document.createElement("div");
     card.className = [
       "page-card",
-      slide.type === "spread" ? "is-spread" : "is-single",
-      slide.cover ? "is-cover" : "",
       direction === "next" ? "enter-next" : direction === "prev" ? "enter-prev" : "enter-jump",
-    ]
-      .filter(Boolean)
-      .join(" ");
+    ].join(" ");
 
-    if (slide.type === "spread") {
-      const l = document.createElement("img");
-      l.src = slide.left;
-      l.width = 1800;
-      l.height = 1200;
-      l.alt = slide.altLeft;
-      l.decoding = "async";
-
-      const r = document.createElement("img");
-      r.src = slide.right;
-      r.width = 1800;
-      r.height = 1200;
-      r.alt = slide.altRight;
-      r.decoding = "async";
-
-      card.append(l, r);
-    } else {
-      const img = document.createElement("img");
-      img.src = slide.src;
-      img.width = slide.w;
-      img.height = slide.h;
-      img.alt = slide.alt;
-      img.decoding = "async";
-      if (slide.cover) img.fetchPriority = "high";
-      card.appendChild(img);
-    }
+    const img = document.createElement("img");
+    img.src = slide.src;
+    img.width = slide.w;
+    img.height = slide.h;
+    img.alt = slide.alt;
+    img.decoding = "async";
+    if (slide.cover) img.fetchPriority = "high";
+    card.appendChild(img);
 
     stageEl.innerHTML = "";
     stageEl.appendChild(card);
@@ -196,7 +141,7 @@
   }
 
   function goNext() {
-    if (state.index >= getSlides().length - 1) return false;
+    if (state.index >= slides.length - 1) return false;
     state.index++;
     render("next");
     return true;
@@ -257,9 +202,8 @@
     const card = stageEl.querySelector(".page-card");
     if (!card) return;
 
-    // Gentle resistance at first/last page edges
     const atStart = state.index === 0 && totalDx > 0;
-    const atEnd = state.index === getSlides().length - 1 && totalDx < 0;
+    const atEnd = state.index === slides.length - 1 && totalDx < 0;
     const damp = atStart || atEnd ? 0.25 : 0.85;
     const shift = totalDx * damp;
     const tilt = Math.max(-9, Math.min(9, shift * -0.025));
@@ -295,7 +239,6 @@
       if (turned) return;
     }
 
-    // Snap back if threshold wasn't crossed
     const card = stageEl.querySelector(".page-card");
     if (card) {
       card.style.transition = "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)";
@@ -345,27 +288,13 @@
       state.index = 0;
       render("jump");
     } else if (e.key === "End") {
-      state.index = getSlides().length - 1;
+      state.index = slides.length - 1;
       render("jump");
     } else if (e.key === "z" || e.key === "Z") {
       toggleZoom();
     } else if (e.key === "Escape" && state.zoomed) {
       resetZoom();
     }
-  });
-
-  /* ---- Orientation / resize adaptation ---- */
-  function mapIndex(idx, fromSpreads, toSpreads) {
-    if (fromSpreads === toSpreads) return idx;
-    if (idx === 0) return 0;
-    return toSpreads ? Math.ceil(idx / 2) : idx * 2 - 1;
-  }
-
-  spreadQuery.addEventListener("change", (e) => {
-    const prev = state.useSpreads;
-    state.useSpreads = e.matches;
-    state.index = mapIndex(state.index, prev, state.useSpreads);
-    render("jump");
   });
 
   render("jump");

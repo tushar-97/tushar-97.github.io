@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Eight-day Thailand field plan for December 18–25, 2026 across Krabi (Ao Nang, Railay, Hong Islands, Tiger Cave) and Bangkok."
+    />
+    <title>Thailand · Dec 18–25, 2026</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=1" />
+  </head>
+  <body>
+    <a class="skip-link" href="#itinerary">Skip to the day's stops</a>
+
+    <header class="hero">
+      <div class="hero-top">
+        <a class="back-link" href="../">← Tushar Aggarwal</a>
+        <p class="trip-stamp">Dec 18–25, 2026 · 8 Days · Krabi &amp; Bangkok</p>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="thai-script" lang="th">กระบี่ · กรุงเทพฯ</span>
+            <span>Andaman Coast to Chao Phraya</span>
+          </p>
+          <h1>Limestone bays, night markets &amp; rooftop dusk.</h1>
+          <p class="lead">
+            Five days based in Ao Nang for Railay, Hong Islands, and an inland
+            scooter loop, followed by two nights in Bangkok before flying home
+            via Taipei.
+          </p>
+        </div>
+
+        <aside class="base-card" aria-label="Booked base">
+          <div class="base-head">
+            <span>Booked base</span>
+            <span class="pill pill-booked">Confirmed</span>
+          </div>
+          <ul class="base-list">
+            <li>
+              <span class="mono">6E1069</span>
+              <div>
+                <strong>Delhi → Krabi</strong>
+                <small>Fri Dec 18 · 06:30–12:20 · IndiGo</small>
+              </div>
+            </li>
+            <li>
+              <span class="mono">TG242</span>
+              <div>
+                <strong>Krabi → Bangkok</strong>
+                <small>Wed Dec 23 · 09:35–11:00 · Thai Airways</small>
+              </div>
+            </li>
+            <li>
+              <span class="mono">JX742+32</span>
+              <div>
+                <strong>BKK → TPE → SEA</strong>
+                <small>Fri Dec 25 · 13:45 → 15:05 PST · Starlux</small>
+              </div>
+            </li>
+            <li class="base-stays">
+              <span class="mono">STAYS</span>
+              <div>
+                <strong>Ao Nang Airbnb</strong> <small>(Dec 18–23)</small> ·
+                <strong>Conrad Bangkok</strong> <small>(Dec 23–25)</small>
+              </div>
+            </li>
+          </ul>
+          <p class="base-footnote">
+            Nothing else is booked yet — unbooked &amp; unverified items are
+            flagged below.
+          </p>
+        </aside>
+      </div>
+    </header>
+
+    <nav class="day-rail-wrap" aria-label="Trip days">
+      <div class="day-rail-inner">
+        <div class="day-groups" id="day-tabs" role="tablist" aria-label="Select itinerary day"></div>
+      </div>
+    </nav>
+
+    <main class="shell">
+      <section class="stage" aria-label="Interactive day map and itinerary">
+        <div class="map-column">
+          <section class="map-card" aria-labelledby="map-title">
+            <div class="map-header">
+              <div>
+                <p class="map-kicker" id="map-kicker">Friday · Dec 18</p>
+                <h2 id="map-title">Arrive Ao Nang</h2>
+              </div>
+              <div class="map-badges">
+                <span class="region-badge" id="map-region">Krabi Coast</span>
+                <span class="count-badge" id="map-count">3 stops</span>
+              </div>
+            </div>
+
+            <div class="tide-strip" id="tide-strip" hidden></div>
+
+            <div class="map-viewport" id="map-viewport">
+              <svg
+                id="map-svg"
+                viewBox="0 0 720 500"
+                preserveAspectRatio="xMidYMid meet"
+                role="img"
+                aria-labelledby="map-title"
+              >
+                <g id="base-layer"></g>
+                <g id="route-layer"></g>
+              </svg>
+
+              <p class="compass" aria-hidden="true">
+                <span class="compass-arrow">↑</span>
+                <span>N</span>
+              </p>
+              <div id="ghost-layer" aria-hidden="true"></div>
+              <div id="pin-layer"></div>
+            </div>
+
+            <div class="map-legend">
+              <span><i class="sw-solid"></i>Road / walk</span>
+              <span><i class="sw-sea"></i>Boat / island</span>
+              <span><i class="sw-air"></i>Flight / transfer</span>
+              <span><i class="sw-home"></i>Base stay</span>
+              <span class="legend-disclaimer">Schematic layout — not to scale</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="itinerary-panel" id="itinerary" aria-live="polite"></aside>
+      </section>
+
+      <section class="reference" id="practical" aria-labelledby="practical-title">
+        <div class="ref-head">
+          <div>
+            <p class="eyebrow">Field Reference</p>
+            <h2 id="practical-title">On the ground &amp; still to lock in</h2>
+          </div>
+          <div class="ref-jumps">
+            <a href="#to-book">To book</a>
+            <a href="#gear">Gear</a>
+            <a href="#scooter">Scooter</a>
+            <a href="#tides">Tides</a>
+            <a href="#flights-entry">Flights &amp; Entry</a>
+          </div>
+        </div>
+
+        <div class="ref-grid">
+          <article class="ref-card ref-card-highlight" id="to-book">
+            <div class="ref-card-top">
+              <h3>Still to book &amp; verify</h3>
+              <span class="pill pill-todo">Action list</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Sun Dec 20 cooking class (10:00):</strong> Authentic Thai
+                Cooking School 3-dish (Pad Thai + soup + salad) — provider &amp;
+                seats unverified. Fallback: Smart Cook 5-dish.
+              </li>
+              <li>
+                <strong>Mon Dec 21 Hong Islands tour:</strong> Krabi VIP Tour
+                (max 12, 2,800 THB/pp + 600 THB park fees = 6,200 THB for two).
+                Alternatives: Viator premium (~$72/pp + fee) or local join
+                (~1,100 THB/pp + fee).
+              </li>
+              <li>
+                <strong>Mon–Tue scooter rental:</strong> PCX 160 or NMAX 155 for
+                two-up via Bikago, MotoKrabi, or Byklo.
+              </li>
+              <li>
+                <strong>Unverified on-site:</strong> Diamond Cave fee (40 vs 200
+                THB reported) and Dec 20 Ao Nang Landmark Muay Thai card (leans
+                doubtful).
+              </li>
+            </ul>
+          </article>
+
+          <article class="ref-card" id="gear">
+            <div class="ref-card-top">
+              <h3>Gear &amp; dress code</h3>
+              <span class="pill pill-neutral">Packing</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Buy Fri Dec 18 in Ao Nang:</strong> grippy water sandals,
+                10–20L waterproof dry bag, waterproof phone pouch.
+              </li>
+              <li>
+                <strong>Railay Viewpoint (Sat):</strong> dry weather only — steep
+                rope scramble; wear grippy sneakers.
+              </li>
+              <li>
+                <strong>Tiger Cave sunrise (Tue):</strong> sneakers, light
+                jacket, phone light or headlamp, zipped bags (monkeys), and
+                knee/shoulder cover for temple grounds.
+              </li>
+              <li>
+                <strong>Princess Cave shrine:</strong> respectful viewing only —
+                do not touch or sit on offerings.
+              </li>
+            </ul>
+          </article>
+
+          <article class="ref-card" id="scooter">
+            <div class="ref-card-top">
+              <h3>Scooter &amp; inland loop</h3>
+              <span class="pill pill-neutral">Tue Dec 22</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Bike:</strong> PCX 160 or NMAX 155 preferred for two-up
+                comfort on highway stretches.
+              </li>
+              <li>
+                <strong>Rental rules:</strong> insist on cash deposit, no
+                passport hold. Take a full walk-around video of the bike's
+                condition at pickup.
+              </li>
+              <li>
+                <strong>Documents:</strong> carry physical driving licence +
+                International Driving Permit (IDP).
+              </li>
+              <li>
+                <strong>Distance:</strong> ~142–145 km round trip (Ao Nang →
+                Tiger Cave → Emerald Pool → optional Hot Springs → Ao Nang).
+              </li>
+            </ul>
+          </article>
+
+          <article class="ref-card" id="tides">
+            <div class="ref-card-top">
+              <h3>Tides, cash &amp; timing</h3>
+              <span class="pill pill-neutral">Krabi &amp; BKK</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Sat Dec 19:</strong> low tide ~11:40 (good window for
+                Tonsai / Bat Cave walk). Last Railay West longtail ~18:00.
+              </li>
+              <li>
+                <strong>Sun Dec 20:</strong> Nopparat Thara sandbar peaks around
+                12:52 low tide. Free Ao Nang fire show ~19:00.
+              </li>
+              <li>
+                <strong>Mon Dec 21:</strong> Hong Lagoon first (~09:30–11:00)
+                before water drops; Pakbia sandbar near ~14:00 low tide.
+              </li>
+              <li>
+                <strong>Cash (THB):</strong> carry cash for longtails (100 THB),
+                massages (~300 THB/hr), national park fees, Emerald Pool (400
+                THB), Hot Springs (200 THB), night markets, and Yaowarat stalls.
+              </li>
+            </ul>
+          </article>
+
+          <article class="ref-card" id="flights-entry">
+            <div class="ref-card-top">
+              <h3>Flights, transit &amp; reentry</h3>
+              <span class="pill pill-booked">Critical</span>
+            </div>
+            <ul>
+              <li>
+                <strong>Wed Dec 23 (KBV → BKK):</strong> leave Ao Nang ~06:45–07:00
+                for Thai TG242 (09:35–11:00). Conrad Bangkok check-in is 15:00.
+              </li>
+              <li>
+                <strong>Wed night note:</strong> Opium Bar in Chinatown is closed
+                Wednesdays — hit Tax Bar or Teens of Thailand instead.
+              </li>
+              <li>
+                <strong>Fri Dec 25 (BKK → TPE → SEA):</strong> leave Conrad
+                ~10:15–11:00 for Starlux JX742 (13:45 → 18:25 TPE) connecting to
+                JX32 (20:30 → 15:05 PST).
+              </li>
+              <li>
+                <strong>Visas / reentry:</strong> Taipei transit is airside (no
+                Taiwan visa needed). Ensure H1B stamp is valid for Dec 25 U.S.
+                reentry.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        Working trip plan for Krabi &amp; Bangkok, Dec 18–25, 2026. Maps are
+        schematic for orientation; open individual stops in Google Maps for live
+        routing.
+      </p>
+      <a href="../">Back to home</a>
+    </footer>
+
+    <script src="app.js?v=1"></script>
+  </body>
+</html>

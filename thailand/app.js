@@ -1,0 +1,1436 @@
+const W = 720;
+const H = 500;
+const svgNS = "http://www.w3.org/2000/svg";
+
+const MAPS = {
+  krabi: {
+    label: "Krabi Coast",
+    waterBg: "#d6ecea",
+    svg: `
+      <rect width="720" height="500" fill="#d6ecea" />
+      <!-- Subtle Andaman bathymetry -->
+      <path d="M0 160 C120 190 190 280 230 390 C250 445 250 480 240 500 H0 Z" fill="#c7e4e2" />
+      <path d="M0 245 C95 270 155 340 175 435 L180 500 H0 Z" fill="#b8dcd9" />
+      <!-- Mainland Krabi -->
+      <path
+        fill="#f2ead9"
+        stroke="#cbbda0"
+        stroke-width="1.5"
+        d="M238 0 H720 V500 H478 C462 456 472 418 446 392 C416 364 410 330 388 312 C360 288 332 296 300 284 C266 272 246 250 236 226 C224 198 202 186 196 154 C190 120 218 68 238 0 Z"
+      />
+      <!-- Inland karst hills -->
+      <path d="M474 134 L514 88 L554 134 Z" fill="#cedbc6" />
+      <path d="M500 134 L530 100 L562 134 Z" fill="#bfd0b5" />
+      <ellipse cx="624" cy="368" rx="68" ry="52" fill="#dce5cf" opacity="0.8" />
+      <!-- Railay Limestone Peninsula -->
+      <path
+        fill="#efe4cc"
+        stroke="#c4b391"
+        stroke-width="1.5"
+        d="M342 316 C374 304 424 316 446 344 C462 364 450 398 424 418 C406 432 394 454 370 452 C346 450 342 426 334 404 C324 378 316 340 342 316 Z"
+      />
+      <!-- Railay karst cliffs -->
+      <path d="M366 362 L386 334 L404 362 Z" fill="#cbbda0" opacity="0.65" />
+      <path d="M388 364 L412 332 L434 364 Z" fill="#bfb092" opacity="0.6" />
+      <!-- Hong Islands & Pakbia -->
+      <path
+        fill="#efe4cc"
+        stroke="#c4b391"
+        stroke-width="1.4"
+        d="M84 128 C92 104 126 102 140 120 C152 136 140 162 118 164 C94 166 78 148 84 128 Z"
+      />
+      <circle cx="114" cy="136" r="11" fill="#9fd2cf" />
+      <ellipse cx="196" cy="84" rx="22" ry="13" fill="#efe4cc" stroke="#c4b391" stroke-width="1.4" />
+      <ellipse cx="164" cy="172" rx="10" ry="7" fill="#efe4cc" stroke="#c4b391" stroke-width="1.2" />
+      <!-- Krabi River -->
+      <path
+        d="M492 246 C504 282 496 318 476 356"
+        fill="none"
+        stroke="#a8d5d3"
+        stroke-width="12"
+        stroke-linecap="round"
+      />
+      <!-- Major inland road hint -->
+      <path
+        d="M310 238 C382 232 442 238 504 248 C538 254 558 232 566 212"
+        fill="none"
+        stroke="#d8ccb4"
+        stroke-width="2"
+        stroke-dasharray="4 4"
+      />
+    `,
+    ghosts: [
+      { x: 10, y: 74, text: "Andaman Sea", thai: "ทะเลอันดามัน", water: true },
+      { x: 16, y: 38, text: "Hong Islands", thai: "หมู่เกาะห้อง", water: false },
+      { x: 43, y: 26, text: "Ao Nang", thai: "อ่าวนาง", water: false },
+      { x: 54, y: 94, text: "Railay Peninsula", thai: "ไร่เลย์", water: false },
+      { x: 75, y: 12, text: "Tiger Cave", thai: "วัดถ้ำเสือ", water: false },
+      { x: 87, y: 63, text: "Khlong Thom", thai: "คลองท่อม", water: false },
+    ],
+  },
+  bangkok: {
+    label: "Bangkok",
+    waterBg: "#ebe6d9",
+    svg: `
+      <rect width="720" height="500" fill="#efe9dc" />
+      <!-- Urban district blocks -->
+      <ellipse cx="222" cy="232" rx="88" ry="102" fill="#e5dcc9" />
+      <ellipse cx="368" cy="214" rx="94" ry="88" fill="#e6decb" />
+      <ellipse cx="436" cy="368" rx="96" ry="74" fill="#e5dcc9" />
+      <!-- Lumpini Park -->
+      <rect x="406" y="294" width="54" height="36" rx="10" fill="#c7d8be" stroke="#adc2a3" stroke-width="1.2" />
+      <!-- Chao Phraya River -->
+      <path
+        d="M174 0 C168 62 128 118 124 176 C120 228 158 268 176 312 C192 352 178 418 156 500"
+        fill="none"
+        stroke="#b2d6db"
+        stroke-width="34"
+        stroke-linecap="round"
+      />
+      <path
+        d="M174 0 C168 62 128 118 124 176 C120 228 158 268 176 312 C192 352 178 418 156 500"
+        fill="none"
+        stroke="#7eb0b8"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <!-- BTS / Expressway east corridor -->
+      <path
+        d="M242 292 L352 238 L454 246 L640 262"
+        fill="none"
+        stroke="#d4c9b4"
+        stroke-width="2"
+        stroke-dasharray="4 4"
+      />
+      <!-- Suvarnabhumi zone -->
+      <rect x="606" y="226" width="76" height="72" rx="14" fill="#e3dac7" stroke="#cbbda0" stroke-width="1.2" />
+    `,
+    ghosts: [
+      { x: 14, y: 48, text: "Chao Phraya", thai: "แม่น้ำเจ้าพระยา", water: true },
+      { x: 30, y: 22, text: "Old City", thai: "รัตนโกสินทร์", water: false },
+      { x: 33, y: 70, text: "Chinatown", thai: "เยาวราช", water: false },
+      { x: 53, y: 18, text: "Pratunam · Siam", thai: "สยาม", water: false },
+      { x: 60, y: 63, text: "Lumphini", thai: "สวนลุมพินี", water: false },
+      { x: 58, y: 88, text: "Silom · Sathorn", thai: "สาทร", water: false },
+      { x: 89, y: 40, text: "Suvarnabhumi", thai: "สุวรรณภูมิ", water: false },
+    ],
+  },
+};
+
+const PLACES = {
+  // Krabi
+  kbv: { x: 566, y: 210 },
+  airbnb: { x: 310, y: 238 },
+  nopparat: { x: 238, y: 196 },
+  aonang_pier: { x: 290, y: 282 },
+  phranang: { x: 374, y: 444 },
+  railay_walk: { x: 416, y: 396 },
+  east_viewpoint: { x: 472, y: 342 },
+  railay_west: { x: 326, y: 368 },
+  krabi_town: { x: 518, y: 264 },
+  cooking: { x: 388, y: 184 },
+  massage: { x: 312, y: 286 },
+  fire_show: { x: 268, y: 336 },
+  landmark: { x: 198, y: 256 },
+  hong_lagoon: { x: 114, y: 136 },
+  pakbia: { x: 196, y: 84 },
+  scooter: { x: 366, y: 268 },
+  tiger_cave: { x: 514, y: 120 },
+  emerald_pool: { x: 634, y: 350 },
+  hot_springs: { x: 564, y: 432 },
+
+  // Bangkok
+  kbv_origin: { x: 640, y: 426 },
+  bkk: { x: 640, y: 262 },
+  conrad: { x: 454, y: 246 },
+  golden_mount: { x: 206, y: 168 },
+  yaowarat: { x: 242, y: 294 },
+  pratunam: { x: 374, y: 138 },
+  siam_corridor: { x: 346, y: 218 },
+  skywalk: { x: 298, y: 286 },
+  moon_bar: { x: 368, y: 398 },
+  fridge_bar: { x: 486, y: 368 },
+};
+
+const DAYS = [
+  {
+    id: "fri18",
+    chapter: "krabi",
+    date: "Fri 18",
+    theme: "Arrive Ao Nang",
+    kicker: "Friday · Dec 18 · Krabi",
+    title: "Arrive Ao Nang & coastal gear run",
+    summary:
+      "Land at Krabi at 12:20, check into the Ao Nang Airbnb after 14:00, pick up water gear, and catch sunset at Nopparat Thara or dinner at The Hilltop.",
+    map: "krabi",
+    color: "#0d6e6e",
+    soft: "rgba(13, 110, 110, 0.1)",
+    border: "rgba(13, 110, 110, 0.28)",
+    callout:
+      "Pai Plong Beach is walk/view only right now — not a swim stop due to construction at the old Centara site.",
+    stops: [
+      {
+        place: "kbv",
+        short: "KBV Airport",
+        anchor: "n",
+        time: "Land 12:20",
+        status: "booked",
+        statusLabel: "Booked · 6E1069",
+        name: "Krabi International Airport (KBV)",
+        brief: "IndiGo 6E1069 from Delhi (06:30–12:20). Taxi straight to Ao Nang.",
+        detail:
+          "Clear immigration, pick up bags, and grab an airport taxi or Grab to Ao Nang (~40–45 min depending on traffic).",
+        tags: ["IndiGo 6E1069", "Taxi to Ao Nang"],
+        mapQuery: "Krabi International Airport",
+        toNext: { mode: "air", label: "Taxi · ~45 min" },
+        leg: "Taxi / Grab · ~40–45 min from KBV to Ao Nang",
+      },
+      {
+        place: "airbnb",
+        short: "Ao Nang Airbnb",
+        anchor: "n",
+        kind: "home",
+        time: "Check-in 14:00+",
+        status: "booked",
+        statusLabel: "Booked · Dec 18–23",
+        name: "Ao Nang Airbnb & Essentials Run",
+        brief: "Drop bags after 14:00 and pick up water gear along Ao Nang.",
+        detail:
+          "Grab everything needed before Saturday's Railay longtail and Monday's Hong Islands boat day.",
+        tags: ["Water sandals", "10–20L dry bag", "Phone pouch"],
+        mapQuery: "Ao Nang, Krabi",
+        subs: [
+          {
+            name: "Water gear checklist",
+            note: "Grippy water sandals, 10–20L waterproof dry bag, and waterproof phone pouch.",
+          },
+          {
+            name: "Pai Plong Beach note",
+            note: "Walk and viewpoints only, not a swim stop — construction at the old Centara site.",
+            mapQuery: "Pai Plong Beach, Ao Nang",
+          },
+        ],
+        toNext: { mode: "road" },
+        leg: "Short walk or tuk-tuk · ~5–10 min to Nopparat Thara / Hilltop",
+      },
+      {
+        place: "nopparat",
+        short: "Sunset / Hilltop",
+        anchor: "w",
+        time: "Sunset & Dinner",
+        name: "Nopparat Thara Beach or The Hilltop",
+        brief: "Easy first-evening sunset on the sand, or elevated dinner over the bay.",
+        detail:
+          "Pick whichever fits post-flight energy: stroll Nopparat Thara Beach for sunset, or head up to The Hilltop Ao Nang for panoramic bay views with dinner.",
+        tags: ["Sunset", "Dinner option"],
+        mapQuery: "Nopparat Thara Beach, Krabi",
+        subs: [
+          {
+            name: "Nopparat Thara Beach",
+            note: "Wide, quieter stretch west of Ao Nang Beach for an easy first sunset.",
+            mapQuery: "Nopparat Thara Beach, Krabi",
+          },
+          {
+            name: "The Hilltop Ao Nang",
+            note: "Hillside dinner option overlooking Ao Nang and the islands.",
+            mapQuery: "The Hilltop Ao Nang, Krabi",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "sat19",
+    chapter: "krabi",
+    date: "Sat 19",
+    theme: "Railay Day",
+    kicker: "Saturday · Dec 19 · Krabi",
+    title: "Railay Peninsula & Phra Nang",
+    summary:
+      "Early 08:00 longtail to beat tour boats at Phra Nang, walking-street lunch, East Railay Viewpoint scramble, and Railay West until the ~18:00 return.",
+    map: "krabi",
+    color: "#156d80",
+    soft: "rgba(21, 109, 128, 0.1)",
+    border: "rgba(21, 109, 128, 0.28)",
+    tide: "Low tide ~11:40 — best window for optional Tonsai / Bat Cave low-tide walk. Last longtail back ~18:00.",
+    stops: [
+      {
+        place: "aonang_pier",
+        short: "Ao Nang Pier",
+        anchor: "w",
+        time: "~08:00",
+        name: "Ao Nang Beach (South End Longtail)",
+        brief: "Shared longtail boat to Railay, 100 THB/person one-way.",
+        detail:
+          "Buy tickets at the south-end boat booth. Leaving around 08:00 gets you onto Phra Nang before the midday island-hopping crowd.",
+        tags: ["100 THB/pp", "Cash"],
+        mapQuery: "Ao Nang Longtail Boat Service Club",
+        toNext: { mode: "sea", label: "Longtail · 15 min" },
+        leg: "Shared longtail · ~15 min · 100 THB/person one-way",
+      },
+      {
+        place: "phranang",
+        short: "Phra Nang",
+        anchor: "s",
+        time: "Morning",
+        name: "Phra Nang Beach & Princess Cave",
+        brief: "Hit the beach first before tour boats arrive; snorkel the rocky ends.",
+        detail:
+          "Visit Princess Cave shrine respectfully — do not touch or sit on offerings. Snorkel near the rocky limestone ends of the bay.",
+        tags: ["Snorkel", "Respect shrine"],
+        mapQuery: "Phra Nang Cave Beach, Railay",
+        toNext: { mode: "road" },
+        leg: "Walk · ~10 min along the cliff path to Railay Walking Street",
+      },
+      {
+        place: "railay_walk",
+        short: "Walking St",
+        anchor: "e",
+        time: "Lunch",
+        name: "Railay Walking Street",
+        brief: "Casual lunch at the walking-street stalls.",
+        detail:
+          "Refuel and grab water before tackling the viewpoint scramble or optional cave/kayak stops.",
+        tags: ["Lunch stalls", "Cash"],
+        mapQuery: "Railay Walking Street, Krabi",
+        toNext: { mode: "road" },
+        leg: "Walk · ~10 min toward Railay East trailhead",
+      },
+      {
+        place: "east_viewpoint",
+        short: "Viewpoint",
+        anchor: "e",
+        time: "Afternoon",
+        status: "warn",
+        statusLabel: "Dry weather only",
+        name: "East Railay Viewpoint & Optional Add-ons",
+        brief: "Steep rope scramble with grippy sneakers; optional cave, kayak, or Tonsai walk.",
+        detail:
+          "East Railay Viewpoint is planned for dry weather only — red clay gets slick fast. Wear grippy sneakers, not flip-flops.",
+        tags: ["Steep rope scramble", "Grippy sneakers"],
+        mapQuery: "Railay Viewpoint, Krabi",
+        subs: [
+          {
+            name: "Diamond Cave (Optional · Unverified fee)",
+            note: "Short boardwalk cave on Railay East. Entry fee unverified — 40 vs 200 THB reported.",
+            mapQuery: "Diamond Cave, Railay",
+          },
+          {
+            name: "1-hour kayak off Railay West (Optional)",
+            note: "Paddle beneath the limestone headlands at your own pace.",
+            mapQuery: "Railay West Beach, Krabi",
+          },
+          {
+            name: "Bat Cave or Tonsai low-tide walk (Optional)",
+            note: "Time for late morning around the ~11:40 low tide.",
+            mapQuery: "Tonsai Beach, Krabi",
+          },
+        ],
+        toNext: { mode: "road" },
+        leg: "Walk · ~10–15 min back across to Railay West",
+      },
+      {
+        place: "railay_west",
+        short: "Railay West",
+        anchor: "w",
+        time: "Late afternoon",
+        name: "Railay West Chill & Return Boat",
+        brief: "Relax on Railay West and catch the longtail back before ~18:00.",
+        detail:
+          "Don't cut it too close — shared boats wrap up around 18:00 and prices jump after dusk.",
+        tags: ["Last return ~18:00", "100 THB/pp"],
+        mapQuery: "Railay West Beach, Krabi",
+        toNext: { mode: "air", label: "Optional Grab" },
+        leg: "Longtail to Ao Nang, then optional Grab · ~25 min to Krabi Town",
+      },
+      {
+        place: "krabi_town",
+        short: "Krabi Town",
+        anchor: "e",
+        kind: "optional",
+        time: "Optional evening",
+        status: "optional",
+        statusLabel: "Optional",
+        name: "Krabi Town Walking Street",
+        brief: "Grab over only if energy remains — makes for a very long day.",
+        detail:
+          "Weekend night market with food stalls and crafts. Easy to skip if Railay + the viewpoint already wiped you out.",
+        tags: ["Grab", "Cash"],
+        mapQuery: "Krabi Town Walking Street",
+      },
+    ],
+  },
+  {
+    id: "sun20",
+    chapter: "krabi",
+    date: "Sun 20",
+    theme: "Cooking & Sunset",
+    kicker: "Sunday · Dec 20 · Krabi",
+    title: "Cooking class, sandbar & fire show",
+    summary:
+      "10:00 Thai cooking class, low-tide walk on Nopparat Thara sandbar, beachfront massage on Soi 17, sunset drinks, and the free 19:00 fire show.",
+    map: "krabi",
+    color: "#c4563a",
+    soft: "rgba(196, 86, 58, 0.1)",
+    border: "rgba(196, 86, 58, 0.28)",
+    tide: "Low tide 12:52 — time the Nopparat Thara sandbar walk right after cooking class.",
+    stops: [
+      {
+        place: "cooking",
+        short: "Cooking Class",
+        anchor: "n",
+        time: "10:00 slot",
+        status: "todo",
+        statusLabel: "To book · Unverified",
+        name: "Morning Thai Cooking Class",
+        brief: "Authentic Thai Cooking School 3-dish (Pad Thai + soup + salad).",
+        detail:
+          "Provider availability and seats for Dec 20 are still unverified. Smart Cook 5-dish is the fallback option if Authentic Thai is full or unavailable.",
+        tags: ["Pad Thai + soup + salad", "Fallback: Smart Cook"],
+        mapQuery: "Authentic Thai Cooking School Ao Nang",
+        subs: [
+          {
+            name: "Primary: Authentic Thai Cooking School",
+            note: "3-dish morning session (10:00 slot): Pad Thai main + soup + salad.",
+            mapQuery: "Authentic Thai Cooking School Ao Nang",
+          },
+          {
+            name: "Fallback: Smart Cook Thai Cookery School",
+            note: "5-dish option if the 3-dish slot isn't available.",
+            mapQuery: "Smart Cook Thai Cookery School Ao Nang",
+          },
+        ],
+        toNext: { mode: "road" },
+        leg: "Transfer / walk · head to Nopparat Thara for 12:52 low tide",
+      },
+      {
+        place: "nopparat",
+        short: "Sandbar",
+        anchor: "n",
+        time: "~12:52 low tide",
+        name: "Nopparat Thara Sandbar",
+        brief: "Walk out along the exposed sandbar around the 12:52 low tide.",
+        detail:
+          "Low water exposes the long sandbar toward the small offshore islets — bring water sandals and sun protection.",
+        tags: ["Low tide 12:52"],
+        mapQuery: "Nopparat Thara Beach Sandbar, Krabi",
+        toNext: { mode: "road" },
+        leg: "Walk / tuk-tuk · ~10 min back toward Ao Nang Beach",
+      },
+      {
+        place: "massage",
+        short: "Soi 17 Massage",
+        anchor: "e",
+        time: "Late afternoon",
+        name: "Beach-Facing Massage (Soi Ao Nang 17)",
+        brief: "Open-air stalls along Soi Ao Nang 17 / past Last Fisherman (~300 THB/hr).",
+        detail:
+          "Unwind after Saturday's Railay scramble before sunset drinks.",
+        tags: ["~300 THB/hour", "Cash"],
+        mapQuery: "Last Fisherman Bar Ao Nang",
+        toNext: { mode: "road" },
+        leg: "Walk · ~5 min along the beach to sunset drinks",
+      },
+      {
+        place: "fire_show",
+        short: "Sunset & Fire",
+        anchor: "s",
+        time: "Sunset → ~19:00",
+        name: "Sunset Drinks & Free Fire Show",
+        brief: "Drinks at Strawberry Moons or Luna, then free fire show on Ao Nang Beach ~19:00.",
+        detail:
+          "Grab beachfront seats before sunset and stay along the sand for the evening fire performance.",
+        tags: ["Strawberry Moons / Luna", "Free fire show ~19:00"],
+        mapQuery: "Ao Nang Beach, Krabi",
+        subs: [
+          {
+            name: "Strawberry Moons / Luna",
+            note: "Sunset drink spots right along the Ao Nang beachfront.",
+            mapQuery: "Luna Beach Bar Ao Nang",
+          },
+          {
+            name: "Ao Nang Beach Fire Show",
+            note: "Free nightly fire show on the sand around 19:00.",
+            mapQuery: "Ao Nang Beach, Krabi",
+          },
+        ],
+        toNext: { mode: "road" },
+        leg: "Optional · ~10 min to Ao Nang Landmark if fight card verifies",
+      },
+      {
+        place: "landmark",
+        short: "Muay Thai?",
+        anchor: "w",
+        kind: "optional",
+        time: "Evening (if on)",
+        status: "todo",
+        statusLabel: "Unverified · Doubtful",
+        name: "Ao Nang Landmark Muay Thai",
+        brief: "Only if a Dec 20 Landmark fight card verifies — currently leans doubtful.",
+        detail:
+          "Check locally in Ao Nang on Friday or Saturday before planning Sunday night around it.",
+        tags: ["Unverified"],
+        mapQuery: "Ao Nang Landmark Night Market",
+      },
+    ],
+  },
+  {
+    id: "mon21",
+    chapter: "krabi",
+    date: "Mon 21",
+    theme: "Hong Islands",
+    kicker: "Monday · Dec 21 · Krabi",
+    title: "Hong Islands tour & scooter pickup",
+    summary:
+      "Full-day Hong Islands boat trip timed to the tides (lagoon first, Pakbia near 14:00 low), evening scooter pickup, and Ao Nang Landmark Night Market.",
+    map: "krabi",
+    color: "#1b7466",
+    soft: "rgba(27, 116, 102, 0.1)",
+    border: "rgba(27, 116, 102, 0.28)",
+    tide: "Tide order: Hong Lagoon first (~09:30–11:00) → Pakbia sandbar near the ~14:00 low tide.",
+    callout:
+      "Early night after Landmark Night Market — no Khaothong Hill run this evening so you're fresh for Tuesday's pre-dawn Tiger Cave climb.",
+    stops: [
+      {
+        place: "airbnb",
+        short: "Tour Pickup",
+        anchor: "n",
+        kind: "home",
+        time: "~07:30 pickup",
+        status: "todo",
+        statusLabel: "To book",
+        name: "Hong Islands Shared Tour (8 hours)",
+        brief: "Preferred: Krabi VIP Tour (max 12) — 6,200 THB total for two incl. park fees.",
+        detail:
+          "Compare the three operator tiers before booking. Bring dry bag, water sandals, phone pouch, and cash for park fees if not bundled.",
+        tags: ["8 hours", "Max 12 preferred"],
+        mapQuery: "Ao Nang, Krabi",
+        subs: [
+          {
+            name: "Preferred: Krabi VIP Tour (max 12)",
+            note: "2,800 THB/person (5,600 THB for two) + 600 THB park fees = 6,200 THB total.",
+          },
+          {
+            name: "Mid-tier: Viator premium (max 20)",
+            note: "~$72/person + national park fee.",
+          },
+          {
+            name: "Budget: Standard local join",
+            note: "~1,100 THB/person + national park fee.",
+          },
+        ],
+        toNext: { mode: "sea", label: "Boat · Lagoon first" },
+        leg: "Boat · head straight to Hong Lagoon while water is high",
+      },
+      {
+        place: "hong_lagoon",
+        short: "Hong Lagoon",
+        anchor: "s",
+        time: "~09:30–11:00",
+        name: "Hong Lagoon & Koh Hong",
+        brief: "Enter the emerald lagoon first before the tide drops.",
+        detail:
+          "Timing the lagoon in the 09:30–11:00 window avoids low-water clearance issues and gives the cleanest light inside the limestone walls.",
+        tags: ["Tide priority", "Dry bag"],
+        mapQuery: "Hong Lagoon, Krabi",
+        toNext: { mode: "sea", label: "Boat · ~20 min" },
+        leg: "Boat · continue north-east to Pakbia Island",
+      },
+      {
+        place: "pakbia",
+        short: "Pakbia Sandbar",
+        anchor: "n",
+        time: "~14:00 low tide",
+        name: "Pakbia Island Sandbar",
+        brief: "Sandbar connects the islets best near the ~14:00 low tide.",
+        detail:
+          "Swim, snorkel, and walk the sandbar before cruising back to Ao Nang in the late afternoon.",
+        tags: ["Low tide ~14:00"],
+        mapQuery: "Koh Pak Bia, Krabi",
+        toNext: { mode: "sea", label: "Return to Ao Nang" },
+        leg: "Boat + hotel drop-off · return to Ao Nang late afternoon",
+      },
+      {
+        place: "scooter",
+        short: "Scooter Pickup",
+        anchor: "e",
+        time: "Evening",
+        status: "todo",
+        statusLabel: "To book",
+        name: "Scooter Pickup / Delivery",
+        brief: "PCX 160 or NMAX 155 preferred for two-up; cash deposit, no passport hold.",
+        detail:
+          "Book with Bikago, MotoKrabi, or Byklo. Do a slow walk-around video of existing scratches and tires at pickup, and check helmets for Tuesday's pre-dawn start.",
+        tags: ["PCX 160 / NMAX 155", "No passport hold", "Video condition"],
+        mapQuery: "Ao Nang Scooter Rental, Krabi",
+        toNext: { mode: "road" },
+        leg: "Short ride · ~5–10 min to Ao Nang Landmark",
+      },
+      {
+        place: "landmark",
+        short: "Night Market",
+        anchor: "w",
+        time: "Evening",
+        name: "Ao Nang Landmark Night Market",
+        brief: "Easy night-market dinner and early sleep before Tiger Cave.",
+        detail:
+          "Skip Khaothong Hill this evening — pack your Tuesday daypack (sneakers, light jacket, headlamp, licence + IDP) and get to bed early.",
+        tags: ["Cash", "Early night"],
+        mapQuery: "Ao Nang Landmark Night Market",
+      },
+    ],
+  },
+  {
+    id: "tue22",
+    chapter: "krabi",
+    date: "Tue 22",
+    theme: "Tiger Cave Loop",
+    kicker: "Tuesday · Dec 22 · Krabi Inland",
+    title: "Tiger Cave sunrise & Emerald Pool",
+    summary:
+      "Pre-dawn scooter ride to climb 1,237 steps for sunrise at Tiger Cave Temple, swim at Emerald Pool, optional Hot Springs, and ~142–145 km loop back.",
+    map: "krabi",
+    color: "#b8731a",
+    soft: "rgba(184, 115, 26, 0.11)",
+    border: "rgba(184, 115, 26, 0.3)",
+    returns: "airbnb",
+    callout:
+      "Total inland loop is ~142–145 km. Carry your physical driving licence + IDP, and pack tonight for Wednesday's 06:45–07:00 airport departure.",
+    stops: [
+      {
+        place: "airbnb",
+        short: "Pre-dawn Start",
+        anchor: "w",
+        kind: "home",
+        time: "Before dawn",
+        name: "Depart Ao Nang by Scooter",
+        brief: "Pack temple & swim gear; carry driving licence + IDP.",
+        detail:
+          "Checklist before rolling out: sneakers, light jacket for the dark ride/summit, phone light or headlamp, zipped bags (monkeys), and knee/shoulder cover.",
+        tags: ["Licence + IDP", "Headlamp", "Zipped bags"],
+        mapQuery: "Ao Nang, Krabi",
+        toNext: { mode: "road", label: "Scooter · ~30 min" },
+        leg: "Scooter · ~30 min east to Tiger Cave Temple",
+      },
+      {
+        place: "tiger_cave",
+        short: "Tiger Cave",
+        anchor: "n",
+        time: "Sunrise",
+        name: "Tiger Cave Temple (Wat Tham Suea)",
+        brief: "Climb all 1,237 steep steps for sunrise above Krabi's karst valley.",
+        detail:
+          "Keep bags zipped and food hidden from macaques on the lower stairs. Knee and shoulder cover required on temple grounds; light jacket helps in the pre-dawn breeze.",
+        tags: ["1,237 steps", "Sneakers", "Knee/shoulder cover"],
+        mapQuery: "Tiger Cave Temple, Krabi",
+        toNext: { mode: "road", label: "Scooter · ~1 hr" },
+        leg: "Scooter · ~1 hour south-east to Emerald Pool",
+      },
+      {
+        place: "emerald_pool",
+        short: "Emerald Pool",
+        anchor: "n",
+        time: "Late morning",
+        name: "Emerald Pool (Sa Morakot)",
+        brief: "Cool off with a swim in the mineral pool; Blue Pool add-on if open.",
+        detail:
+          "Entry is 400 THB/person. Walk the forest trail up to the Blue Pool if it's open on the day.",
+        tags: ["400 THB/pp", "Blue Pool if open"],
+        mapQuery: "Emerald Pool, Krabi",
+        toNext: { mode: "road", label: "15–20 min (opt.)" },
+        leg: "Scooter · ~15–20 min to Khlong Thom Hot Springs (if time allows)",
+      },
+      {
+        place: "hot_springs",
+        short: "Hot Springs",
+        anchor: "s",
+        kind: "optional",
+        time: "Optional afternoon",
+        status: "optional",
+        statusLabel: "If time allows",
+        name: "Khlong Thom Hot Spring Waterfall",
+        brief: "Natural thermal cascades, ~15–20 min from Emerald Pool (200 THB/person).",
+        detail:
+          "Only add if you're ahead of schedule and still have energy for the highway ride back to Ao Nang before dusk.",
+        tags: ["200 THB/pp", "Optional"],
+        mapQuery: "Khlong Thom Hot Spring Waterfall, Krabi",
+        leg: "Scooter · ~1h 15m back to Ao Nang (~142–145 km total loop) · pack & early night",
+      },
+    ],
+  },
+  {
+    id: "wed23",
+    chapter: "bangkok",
+    date: "Wed 23",
+    theme: "→ Bangkok",
+    kicker: "Wednesday · Dec 23 · Krabi → Bangkok",
+    title: "Fly to Bangkok & Chinatown night",
+    summary:
+      "Morning flight TG242 from Krabi to Bangkok, Conrad check-in at 15:00, optional Golden Mount, then Yaowarat street food and Chinatown bars.",
+    map: "bangkok",
+    color: "#2b4570",
+    soft: "rgba(43, 69, 112, 0.1)",
+    border: "rgba(43, 69, 112, 0.28)",
+    callout:
+      "Wednesday closure reminder: Opium Bar is closed on Wednesdays — stick to Tax Bar and Teens of Thailand.",
+    stops: [
+      {
+        place: "kbv_origin",
+        short: "KBV → BKK",
+        anchor: "w",
+        time: "06:45–09:35",
+        status: "booked",
+        statusLabel: "Booked · TG242",
+        name: "Leave Ao Nang → Krabi Airport (KBV)",
+        brief: "Leave Ao Nang ~06:45–07:00 for Thai Airways TG242 (09:35–11:00).",
+        detail:
+          "Return scooter / check out of the Ao Nang Airbnb and allow ~45 min to reach KBV with comfortable buffer before the 09:35 departure.",
+        tags: ["Thai TG242", "09:35–11:00"],
+        mapQuery: "Krabi International Airport",
+        toNext: { mode: "air", label: "TG242 · 1h 25m" },
+        leg: "Flight TG242 · 09:35 KBV → 11:00 BKK",
+      },
+      {
+        place: "bkk",
+        short: "BKK Airport",
+        anchor: "n",
+        time: "Land 11:00",
+        status: "booked",
+        statusLabel: "Booked",
+        name: "Suvarnabhumi Airport (BKK)",
+        brief: "Land 11:00 and transfer into Wireless Road / Ploenchit.",
+        detail:
+          "Taxi, Grab, or Airport Rail Link + BTS depending on luggage and midday traffic.",
+        tags: ["Transfer to Ploenchit"],
+        mapQuery: "Suvarnabhumi Airport, Bangkok",
+        toNext: { mode: "air", label: "Taxi · ~45 min" },
+        leg: "Taxi / Grab · ~40–55 min to Conrad Bangkok",
+      },
+      {
+        place: "conrad",
+        short: "Conrad BKK",
+        anchor: "n",
+        kind: "home",
+        time: "Check-in 15:00",
+        status: "booked",
+        statusLabel: "Booked · Dec 23–25",
+        name: "Conrad Bangkok",
+        brief: "Bangkok base for Dec 23–25. Standard check-in 15:00 (drop bags if early).",
+        detail:
+          "Located in All Seasons Place on Wireless Road, with easy access to Ploenchit BTS and Silom/Siam.",
+        tags: ["Wireless Rd", "Check-in 15:00"],
+        mapQuery: "Conrad Bangkok, Wireless Road",
+        toNext: { mode: "road" },
+        leg: "Grab / taxi · ~20–25 min west to Old City (optional)",
+      },
+      {
+        place: "golden_mount",
+        short: "Golden Mount",
+        anchor: "n",
+        kind: "optional",
+        time: "Optional afternoon",
+        status: "optional",
+        statusLabel: "If energy allows",
+        name: "Golden Mount & Loha Prasat",
+        brief: "Hilltop chedi and metal-spire monastery before Yaowarat if energy allows.",
+        detail:
+          "Both sit just a few minutes apart on the edge of the Old City — great late-afternoon warm-up before heading down into Chinatown.",
+        tags: ["Wat Saket", "Wat Ratchanatdaram"],
+        mapQuery: "Wat Saket Golden Mount, Bangkok",
+        subs: [
+          {
+            name: "Golden Mount (Wat Saket)",
+            note: "360° views over Old Bangkok after an easy spiral climb.",
+            mapQuery: "Wat Saket Golden Mount, Bangkok",
+          },
+          {
+            name: "Loha Prasat (Wat Ratchanatdaram)",
+            note: "Multi-tiered metal castle right across Ratchadamnoen Klang.",
+            mapQuery: "Loha Prasat, Bangkok",
+          },
+        ],
+        toNext: { mode: "road" },
+        leg: "Grab / tuk-tuk · ~10–15 min south to Yaowarat",
+      },
+      {
+        place: "yaowarat",
+        short: "Yaowarat & Bars",
+        anchor: "s",
+        time: "Evening",
+        name: "Yaowarat Street Food & Chinatown Bars",
+        brief: "Cash street food along Yaowarat Road, then Tax Bar / Teens of Thailand.",
+        detail:
+          "Bring small THB bills for street stalls. After eating, walk over to Soi Nana in Chinatown for cocktails — note Opium is closed Wednesdays.",
+        tags: ["Cash for stalls", "Opium closed Wed"],
+        mapQuery: "Yaowarat Road, Bangkok",
+        subs: [
+          {
+            name: "Yaowarat Road Street Food",
+            note: "Neon-lit food strip — seafood, peppery kuay jab, toasted buns, mango sticky rice. Cash.",
+            mapQuery: "Yaowarat Road, Bangkok",
+          },
+          {
+            name: "Tax Bar",
+            note: "Vinegar-forward craft cocktails on Maitri Chit Rd.",
+            mapQuery: "Tax Bar Bangkok",
+          },
+          {
+            name: "Teens of Thailand",
+            note: "Tiny gin-focused pioneer on Soi Nana, Chinatown.",
+            mapQuery: "Teens of Thailand Bangkok",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "thu24",
+    chapter: "bangkok",
+    date: "Thu 24",
+    theme: "BKK Shopping & Rooftop",
+    kicker: "Thursday · Dec 24 · Bangkok",
+    title: "Shopping corridor, sunset rooftop & speakeasy",
+    summary:
+      "Morning Platinum/Pratunam → CentralWorld → Siam → MBK with a BACC aircon break, OneSiam Skywalk at dusk, Moon Bar by 17:00, and Don't Open the Fridge late.",
+    map: "bangkok",
+    color: "#9a6412",
+    soft: "rgba(154, 100, 18, 0.11)",
+    border: "rgba(154, 100, 18, 0.3)",
+    tide: "Sunset at 17:56 — arrive at Moon Bar (Banyan Tree) by 17:00 to lock in a good spot.",
+    stops: [
+      {
+        place: "conrad",
+        short: "Conrad BKK",
+        anchor: "e",
+        kind: "home",
+        time: "Morning",
+        name: "Start from Conrad Bangkok",
+        brief: "Head north-west to Pratunam to kick off the shopping circuit.",
+        detail:
+          "Starting at Platinum in the morning beats the heaviest afternoon crowds and heat.",
+        tags: ["BTS / Grab"],
+        mapQuery: "Conrad Bangkok, Wireless Road",
+        toNext: { mode: "road" },
+        leg: "Grab / BTS to Chit Lom + walk · ~15 min to Platinum",
+      },
+      {
+        place: "pratunam",
+        short: "Platinum",
+        anchor: "n",
+        time: "Morning",
+        name: "Platinum Fashion Mall & Pratunam",
+        brief: "Wholesale-style fashion mall and surrounding Pratunam lanes.",
+        detail:
+          "Best tackled early with cash handy for multi-piece stall discounts.",
+        tags: ["Morning start", "Cash helps"],
+        mapQuery: "The Platinum Fashion Mall, Bangkok",
+        toNext: { mode: "road" },
+        leg: "Skywalk · ~8 min south to CentralWorld & Siam",
+      },
+      {
+        place: "siam_corridor",
+        short: "Siam · MBK · BACC",
+        anchor: "w",
+        time: "Midday–Afternoon",
+        name: "CentralWorld → Siam → MBK (+ BACC)",
+        brief: "Linked mega-malls along Rama I; duck into BACC for an aircon art break.",
+        detail:
+          "Everything connects via elevated walkways so you stay out of traffic and sun.",
+        tags: ["Aircon loop", "BACC break"],
+        mapQuery: "CentralWorld, Bangkok",
+        subs: [
+          {
+            name: "CentralWorld",
+            note: "Flagship mall between Pratunam and Siam — good lunch & coffee options.",
+            mapQuery: "CentralWorld, Bangkok",
+          },
+          {
+            name: "Siam Paragon / Siam Center / MBK",
+            note: "From luxury & Thai designers to MBK's multi-floor bazaar.",
+            mapQuery: "MBK Center, Bangkok",
+          },
+          {
+            name: "BACC (Bangkok Art & Culture Centre)",
+            note: "Spiral gallery across from MBK — free, quiet aircon break.",
+            mapQuery: "Bangkok Art and Culture Centre",
+          },
+        ],
+        toNext: { mode: "road" },
+        leg: "Walk · right outside Siam / MBK junction",
+      },
+      {
+        place: "skywalk",
+        short: "OneSiam Skywalk",
+        anchor: "w",
+        time: "Late afternoon / Dusk",
+        name: "OneSiam Skywalk",
+        brief: "Elevated city views over the Siam intersection before heading to Sathorn.",
+        detail:
+          "Leave enough buffer to reach Banyan Tree on South Sathorn Rd before 17:00.",
+        tags: ["City views"],
+        mapQuery: "OneSiam Skywalk, Bangkok",
+        toNext: { mode: "road", label: "BTS / Grab · ~20 min" },
+        leg: "BTS / Grab · ~20–25 min south to Banyan Tree Sathorn",
+      },
+      {
+        place: "moon_bar",
+        short: "Moon Bar",
+        anchor: "s",
+        time: "By 17:00 (17:56 sunset)",
+        name: "Moon Bar (Banyan Tree)",
+        brief: "Open-air 61st-floor rooftop bar — arrive by 17:00 for the 17:56 sunset.",
+        detail:
+          "Smart-casual dress code applies (no flip-flops or sleeveless tanks). Worth getting up early for unobstructed skyline views.",
+        tags: ["Arrive 17:00", "Sunset 17:56", "Smart casual"],
+        mapQuery: "Vertigo and Moon Bar, Banyan Tree Bangkok",
+        toNext: { mode: "road" },
+        leg: "Grab / taxi · ~10–15 min to Don't Open the Fridge",
+      },
+      {
+        place: "fridge_bar",
+        short: "Speakeasy",
+        anchor: "e",
+        time: "Late evening",
+        name: "Don't Open the Fridge",
+        brief: "Late-night speakeasy; cocktails around 200–400 THB.",
+        detail:
+          "Fun, unpretentious cap to the last night in Bangkok before Christmas Day flights home.",
+        tags: ["200–400 THB cocktails", "Speakeasy"],
+        mapQuery: "Don't Open the Fridge Bangkok",
+      },
+    ],
+  },
+  {
+    id: "fri25",
+    chapter: "bangkok",
+    date: "Fri 25",
+    theme: "Fly Home",
+    kicker: "Friday · Dec 25 · Bangkok → Taipei → Seattle",
+    title: "Departure day via Taipei",
+    summary:
+      "Leave Conrad Bangkok between 10:15 and 11:00 for Starlux JX742 to Taipei, connecting airside onto JX32 to land in Seattle at 15:05 PST.",
+    map: "bangkok",
+    color: "#6b3859",
+    soft: "rgba(107, 56, 89, 0.1)",
+    border: "rgba(107, 56, 89, 0.28)",
+    callout:
+      "Taipei transit is airside (no Taiwan visa needed). Make sure your H1B stamp is valid for Dec 25 U.S. reentry.",
+    stops: [
+      {
+        place: "conrad",
+        short: "Conrad BKK",
+        anchor: "w",
+        kind: "home",
+        time: "Leave 10:15–11:00",
+        status: "booked",
+        statusLabel: "Checkout",
+        name: "Depart Conrad Bangkok",
+        brief: "Check out and head to Suvarnabhumi with comfortable international buffer.",
+        detail:
+          "Leave 10:15–11:00 for the 13:45 Starlux departure so check-in, VAT refund (if any), and security stay stress-free.",
+        tags: ["10:15–11:00 departure"],
+        mapQuery: "Conrad Bangkok, Wireless Road",
+        toNext: { mode: "air", label: "Taxi · ~45 min" },
+        leg: "Taxi / Grab · ~40–55 min to Suvarnabhumi Airport (BKK)",
+      },
+      {
+        place: "bkk",
+        short: "BKK → TPE → SEA",
+        anchor: "n",
+        time: "Depart 13:45",
+        status: "booked",
+        statusLabel: "Booked · JX742 + JX32",
+        name: "Suvarnabhumi Airport (BKK) → Home",
+        brief: "Starlux JX742 (13:45 → 18:25 TPE), then JX32 (20:30 → 15:05 PST SEA).",
+        detail:
+          "2h 05m airside layover in Taipei — no Taiwan visa required. Keep passport and valid H1B visa stamp ready for Seattle reentry.",
+        tags: ["Starlux JX742 + JX32", "Airside TPE", "H1B reentry"],
+        mapQuery: "Suvarnabhumi Airport, Bangkok",
+        subs: [
+          {
+            name: "Leg 1 · Starlux JX742",
+            note: "Bangkok (BKK) 13:45 → Taipei (TPE) 18:25.",
+          },
+          {
+            name: "Leg 2 · Starlux JX32",
+            note: "Taipei (TPE) 20:30 → Seattle (SEA) 15:05 PST (same calendar day).",
+          },
+        ],
+      },
+    ],
+  },
+];
+
+const state = {
+  dayId: "fri18",
+  stopIndex: 0,
+  openStops: new Set([0]),
+};
+
+function currentDay() {
+  return DAYS.find((d) => d.id === state.dayId) || DAYS[0];
+}
+
+function gmapsHref(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+function chevronSvg() {
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML =
+    '<path d="M3.5 6 L8 10.5 L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  return svg;
+}
+
+function pillClass(status) {
+  if (status === "booked") return "pill pill-booked";
+  if (status === "todo") return "pill pill-todo";
+  if (status === "warn") return "pill pill-warn";
+  return "pill pill-optional";
+}
+
+function renderTabs() {
+  const host = document.getElementById("day-tabs");
+  const krabiGroup = document.createElement("div");
+  krabiGroup.className = "chapter-group";
+  const krabiLabel = document.createElement("span");
+  krabiLabel.className = "chapter-label";
+  krabiLabel.textContent = "Krabi";
+  krabiGroup.append(krabiLabel);
+
+  const bkkGroup = document.createElement("div");
+  bkkGroup.className = "chapter-group";
+  const bkkLabel = document.createElement("span");
+  bkkLabel.className = "chapter-label";
+  bkkLabel.textContent = "Bangkok";
+  bkkGroup.append(bkkLabel);
+
+  DAYS.forEach((day) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "day-tab";
+    btn.setAttribute("role", "tab");
+    btn.dataset.day = day.id;
+    btn.setAttribute("aria-selected", day.id === state.dayId ? "true" : "false");
+
+    const date = document.createElement("span");
+    date.className = "tab-date";
+    date.textContent = day.date;
+
+    const theme = document.createElement("span");
+    theme.className = "tab-theme";
+    theme.textContent = day.theme;
+
+    btn.append(date, theme);
+    if (day.chapter === "krabi") krabiGroup.append(btn);
+    else bkkGroup.append(btn);
+  });
+
+  const divider = document.createElement("span");
+  divider.className = "chapter-divider";
+  divider.setAttribute("aria-hidden", "true");
+
+  host.replaceChildren(krabiGroup, divider, bkkGroup);
+}
+
+function segmentPath(a, b, bendSign) {
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const bend = len < 90 ? 0 : Math.min(18, len * 0.08);
+  const cpx = mx + (-dy / len) * bend * bendSign;
+  const cpy = my + (dx / len) * bend * bendSign;
+  return { d: `M ${a.x} ${a.y} Q ${cpx} ${cpy} ${b.x} ${b.y}`, mid: { x: (a.x + 2 * cpx + b.x) / 4, y: (a.y + 2 * cpy + b.y) / 4 } };
+}
+
+function renderMap(day) {
+  const root = document.documentElement;
+  root.style.setProperty("--day", day.color);
+  root.style.setProperty("--day-soft", day.soft);
+  root.style.setProperty("--day-border", day.border);
+
+  const mapSpec = MAPS[day.map];
+  document.getElementById("map-kicker").textContent = day.kicker;
+  document.getElementById("map-title").textContent = day.title;
+  document.getElementById("map-region").textContent = mapSpec.label;
+  document.getElementById("map-count").textContent = `${day.stops.length} ${day.stops.length === 1 ? "stop" : "stops"}`;
+
+  const tideStrip = document.getElementById("tide-strip");
+  if (day.tide) {
+    tideStrip.hidden = false;
+    tideStrip.innerHTML = "";
+    const tag = document.createElement("strong");
+    tag.textContent = day.map === "krabi" ? "Tide & timing" : "Timing";
+    const text = document.createElement("span");
+    text.textContent = day.tide;
+    tideStrip.append(tag, text);
+  } else {
+    tideStrip.hidden = true;
+  }
+
+  document.getElementById("map-viewport").style.background = mapSpec.waterBg;
+  document.getElementById("base-layer").innerHTML = mapSpec.svg;
+
+  const ghostLayer = document.getElementById("ghost-layer");
+  ghostLayer.replaceChildren(
+    ...mapSpec.ghosts.map((g) => {
+      const el = document.createElement("span");
+      el.className = `ghost-label${g.water ? " water" : ""}`;
+      el.style.left = `${g.x}%`;
+      el.style.top = `${g.y}%`;
+      el.textContent = g.text;
+      if (g.thai) {
+        const th = document.createElement("small");
+        th.textContent = g.thai;
+        el.append(th);
+      }
+      return el;
+    })
+  );
+
+  const routeLayer = document.getElementById("route-layer");
+  routeLayer.replaceChildren();
+  const pinNodes = [];
+
+  const points = day.stops.map((stop) => ({
+    ...PLACES[stop.place],
+    toNext: stop.toNext || null,
+  }));
+  if (day.returns && PLACES[day.returns]) {
+    points.push({ ...PLACES[day.returns], toNext: null, isReturn: true });
+  }
+
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const a = points[i];
+    const b = points[i + 1];
+    const link = a.toNext || { mode: b.isReturn ? "road" : "road" };
+    const { d, mid } = segmentPath(a, b, i % 2 === 0 ? 1 : -1);
+
+    const casing = document.createElementNS(svgNS, "path");
+    casing.setAttribute("d", d);
+    casing.setAttribute("fill", "none");
+    casing.setAttribute("stroke", "#ffffff");
+    casing.setAttribute("stroke-width", "6");
+    casing.setAttribute("stroke-linecap", "round");
+    casing.setAttribute("opacity", "0.75");
+    if (link.mode === "air") casing.setAttribute("stroke-dasharray", "8 7");
+    if (link.mode === "sea") casing.setAttribute("stroke-dasharray", "2 7");
+    routeLayer.append(casing);
+
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", d);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", day.color);
+    path.setAttribute("stroke-width", "2.8");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("opacity", b.isReturn ? "0.6" : "0.95");
+    if (link.mode === "air") path.setAttribute("stroke-dasharray", "8 7");
+    if (link.mode === "sea") path.setAttribute("stroke-dasharray", "2 7");
+    routeLayer.append(path);
+
+    if (link.label) {
+      const badge = document.createElement("span");
+      badge.className = "route-badge";
+      badge.style.left = `${(mid.x / W) * 100}%`;
+      badge.style.top = `${(mid.y / H) * 100}%`;
+      badge.textContent = link.label;
+      pinNodes.push(badge);
+    }
+  }
+
+  day.stops.forEach((stop, index) => {
+    const pos = PLACES[stop.place];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `pin anchor-${stop.anchor || "n"}${stop.kind === "home" ? " is-home" : ""}${stop.kind === "optional" ? " is-optional" : ""}`;
+    btn.style.left = `${(pos.x / W) * 100}%`;
+    btn.style.top = `${(pos.y / H) * 100}%`;
+    btn.dataset.stop = String(index);
+    btn.setAttribute("aria-label", `Stop ${index + 1}: ${stop.name}`);
+    if (index === state.stopIndex) btn.setAttribute("aria-current", "true");
+
+    const dot = document.createElement("span");
+    dot.className = "pin-dot";
+    dot.textContent = String(index + 1);
+
+    const tag = document.createElement("span");
+    tag.className = "pin-tag";
+    tag.textContent = stop.short;
+
+    btn.append(dot, tag);
+    pinNodes.push(btn);
+  });
+
+  document.getElementById("pin-layer").replaceChildren(...pinNodes);
+}
+
+function renderPanel(day) {
+  const panel = document.getElementById("itinerary");
+
+  const head = document.createElement("div");
+  head.className = "panel-head";
+  const headText = document.createElement("div");
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = day.kicker;
+  const heading = document.createElement("h2");
+  heading.textContent = "Day plan";
+  headText.append(eyebrow, heading);
+  head.append(headText);
+
+  const summary = document.createElement("p");
+  summary.className = "panel-summary";
+  summary.textContent = day.summary;
+
+  const tools = document.createElement("div");
+  tools.className = "panel-tools";
+  const hint = document.createElement("p");
+  hint.className = "panel-hint";
+  hint.textContent = "Click any stop or map pin for notes & Google Maps.";
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "btn-ghost";
+  toggleBtn.dataset.expand = "all";
+  const allOpen = day.stops.every((_, idx) => state.openStops.has(idx));
+  toggleBtn.textContent = allOpen ? "Collapse all" : "Expand all";
+  tools.append(hint, toggleBtn);
+
+  const list = document.createElement("ol");
+  list.className = "timeline";
+
+  day.stops.forEach((stop, index) => {
+    const isOpen = state.openStops.has(index);
+    const isCurrent = index === state.stopIndex;
+
+    const li = document.createElement("li");
+    li.className = `stop-card${isOpen ? " is-open" : ""}${isCurrent ? " is-current" : ""}`;
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "stop-trigger";
+    trigger.dataset.stop = String(index);
+    trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+
+    const num = document.createElement("span");
+    num.className = "stop-index";
+    num.textContent = String(index + 1);
+
+    const copy = document.createElement("span");
+    const metaRow = document.createElement("span");
+    metaRow.className = "stop-meta-row";
+    const time = document.createElement("span");
+    time.className = "stop-time";
+    time.textContent = stop.time;
+    metaRow.append(time);
+
+    if (stop.statusLabel) {
+      const badge = document.createElement("span");
+      badge.className = pillClass(stop.status);
+      badge.textContent = stop.statusLabel;
+      metaRow.append(badge);
+    }
+
+    const title = document.createElement("span");
+    title.className = "stop-title";
+    title.textContent = stop.name;
+
+    const brief = document.createElement("span");
+    brief.className = "stop-brief";
+    brief.textContent = stop.brief;
+
+    copy.append(metaRow, title, brief);
+
+    const chev = document.createElement("span");
+    chev.className = "stop-chev";
+    chev.append(chevronSvg());
+
+    trigger.append(num, copy, chev);
+    li.append(trigger);
+
+    if (isOpen) {
+      const body = document.createElement("div");
+      body.className = "stop-body";
+
+      if (stop.detail) {
+        const detail = document.createElement("p");
+        detail.className = "stop-detail-copy";
+        detail.textContent = stop.detail;
+        body.append(detail);
+      }
+
+      if (stop.tags && stop.tags.length) {
+        const tags = document.createElement("div");
+        tags.className = "stop-tags";
+        stop.tags.forEach((t) => {
+          const span = document.createElement("span");
+          span.textContent = t;
+          tags.append(span);
+        });
+        body.append(tags);
+      }
+
+      if (stop.subs && stop.subs.length) {
+        const subList = document.createElement("ul");
+        subList.className = "sub-list";
+        stop.subs.forEach((sub) => {
+          const subLi = document.createElement("li");
+          const sName = document.createElement("strong");
+          sName.textContent = sub.name;
+          const sNote = document.createElement("p");
+          sNote.textContent = sub.note;
+          subLi.append(sName, sNote);
+          if (sub.mapQuery) {
+            const link = document.createElement("a");
+            link.className = "map-link";
+            link.href = gmapsHref(sub.mapQuery);
+            link.target = "_blank";
+            link.rel = "noreferrer";
+            link.textContent = "Google Maps ↗";
+            subLi.append(link);
+          }
+          subList.append(subLi);
+        });
+        body.append(subList);
+      }
+
+      if (stop.mapQuery) {
+        const linkRow = document.createElement("div");
+        linkRow.className = "map-link-row";
+        const link = document.createElement("a");
+        link.className = "map-link";
+        link.href = gmapsHref(stop.mapQuery);
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = "Open in Google Maps ↗";
+        linkRow.append(link);
+        body.append(linkRow);
+      }
+
+      li.append(body);
+    }
+
+    list.append(li);
+
+    if (stop.leg) {
+      const legLi = document.createElement("li");
+      legLi.className = "leg-item";
+      const arrow = document.createElement("span");
+      arrow.className = "leg-line";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↓";
+      const text = document.createElement("span");
+      text.className = "leg-text";
+      const sep = stop.leg.indexOf(" · ");
+      if (sep > 0) {
+        const mode = document.createElement("strong");
+        mode.textContent = stop.leg.slice(0, sep);
+        text.append(mode, stop.leg.slice(sep));
+      } else {
+        text.textContent = stop.leg;
+      }
+      legLi.append(arrow, text);
+      list.append(legLi);
+    }
+  });
+
+  const pieces = [head, summary, tools, list];
+  if (day.callout) {
+    const note = document.createElement("p");
+    note.className = "day-callout";
+    note.textContent = day.callout;
+    pieces.push(note);
+  }
+
+  panel.replaceChildren(...pieces);
+}
+
+function render() {
+  const day = currentDay();
+  renderTabs();
+  renderMap(day);
+  renderPanel(day);
+}
+
+function selectDay(dayId) {
+  if (!DAYS.some((d) => d.id === dayId) || dayId === state.dayId) return;
+  state.dayId = dayId;
+  state.stopIndex = 0;
+  state.openStops = new Set([0]);
+  render();
+  const activeTab = document.querySelector(`.day-tab[data-day="${dayId}"]`);
+  if (activeTab) {
+    activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
+function toggleStop(index) {
+  const day = currentDay();
+  if (index < 0 || index >= day.stops.length) return;
+  state.stopIndex = index;
+  if (state.openStops.has(index)) state.openStops.delete(index);
+  else state.openStops.add(index);
+  render();
+}
+
+function focusStopFromPin(index) {
+  const day = currentDay();
+  if (index < 0 || index >= day.stops.length) return;
+  state.stopIndex = index;
+  state.openStops.add(index);
+  render();
+  const card = document.querySelector(".stop-card.is-current");
+  if (card) {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < 84 || rect.bottom > window.innerHeight - 16) {
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+}
+
+function toggleAll() {
+  const day = currentDay();
+  const allOpen = day.stops.every((_, idx) => state.openStops.has(idx));
+  state.openStops = allOpen ? new Set() : new Set(day.stops.map((_, idx) => idx));
+  render();
+}
+
+document.getElementById("day-tabs").addEventListener("click", (event) => {
+  const tab = event.target.closest("[data-day]");
+  if (tab) selectDay(tab.dataset.day);
+});
+
+document.getElementById("day-tabs").addEventListener("keydown", (event) => {
+  const ids = DAYS.map((d) => d.id);
+  const idx = ids.indexOf(state.dayId);
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    selectDay(ids[(idx + 1) % ids.length]);
+  }
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    selectDay(ids[(idx - 1 + ids.length) % ids.length]);
+  }
+});
+
+document.getElementById("pin-layer").addEventListener("click", (event) => {
+  const pin = event.target.closest("[data-stop]");
+  if (pin) focusStopFromPin(Number(pin.dataset.stop));
+});
+
+document.getElementById("itinerary").addEventListener("click", (event) => {
+  if (event.target.closest("a")) return;
+  if (event.target.closest("[data-expand]")) {
+    toggleAll();
+    return;
+  }
+  const trigger = event.target.closest("[data-stop]");
+  if (trigger) toggleStop(Number(trigger.dataset.stop));
+});
+
+render();

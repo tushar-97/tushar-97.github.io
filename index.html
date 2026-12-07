@@ -69,7 +69,7 @@
       </h1>
 
       <p class="mt-7 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[17px] sm:leading-[1.7]">
-        I build event-driven, multi-tenant backend systems at Salesforce—translating ambiguous product requirements into modular specifications and adopting shared agentic conventions across distributed teams for standardized, faster delivery.
+        I build event-driven, high-scale backend systems at Salesforce—translating ambiguous product requirements into modular specifications and adopting shared agentic conventions across distributed teams for standardized, faster delivery.
       </p>
 
       <div class="mt-9 flex flex-wrap items-center gap-3">
@@ -142,7 +142,7 @@
               </h3>
 
               <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">
-                When a single platform event impacts many tenants at once, every recipient still expects one tailored message&mdash;not a flood of duplicate alerts. I built the original pipeline and later re-architected it after realizing that splitting work per-recipient too early meant adding more servers only multiplied queue and database overhead.
+                When an infrastructure event affects many customer accounts across multiple instances, each recipient still expects one tailored message&mdash;not a flood of duplicate alerts. I built the original pipeline and later re-architected it after realizing that splitting work per-recipient too early meant adding more servers only multiplied queue and database overhead.
               </p>
 
               <!-- Key Outcomes -->
@@ -186,15 +186,15 @@
             <!-- Case Study 2: CQRS Event Storage -->
             <article class="rounded-lg border border-hairline bg-white p-6 sm:p-8">
               <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">
-                Data Architecture &middot; CQRS &amp; Multi-Tenancy
+                Data Architecture &middot; CQRS &amp; Partitioning
               </p>
 
               <h3 class="mt-3 font-serif text-2xl font-normal leading-snug tracking-[-0.015em] text-ink sm:text-[1.7rem]">
-                Dual DynamoDB &amp; OpenSearch CQRS Model for Per-Tenant Event Timelines
+                Dual DynamoDB &amp; OpenSearch CQRS Model for Per-Account Event Timelines
               </h3>
 
               <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">
-                In a multi-tenant platform, one shared event can unfold on completely different schedules for different tenants. Serving both high-throughput event ingestion and flexible tenant-facing timeline queries from a single datastore forces painful trade-offs.
+                Customers often operate accounts across multiple infrastructure instances, and one shared event can unfold on completely different schedules for different customer accounts. Serving both high-throughput event ingestion and flexible timeline queries from a single datastore forces painful trade-offs.
               </p>
 
               <ul class="mt-5 space-y-3 pl-4 text-sm leading-relaxed text-ink-muted list-disc marker:text-ink-subtle">
@@ -202,10 +202,10 @@
                   <strong class="font-medium text-ink">Decoupled writes and reads (CQRS):</strong> Used DynamoDB as a fast, predictable write store and source of truth while projecting into OpenSearch for multi-attribute search and timeline views&mdash;keeping heavy queries from impacting ingestion.
                 </li>
                 <li>
-                  <strong class="font-medium text-ink">Independent per-tenant timelines:</strong> Modeled event state so a single underlying event can progress on distinct schedules per tenant without cross-tenant coupling.
+                  <strong class="font-medium text-ink">Independent per-account timelines:</strong> Modeled event state so a single underlying event can progress on distinct schedules for each customer account without cross-account coupling.
                 </li>
                 <li>
-                  <strong class="font-medium text-ink">Tenant-aware sharding:</strong> Partitioned stored events by tenant to prevent noisy neighbors from creating hot partitions and to keep tenant-scoped lookups fast as volume scales.
+                  <strong class="font-medium text-ink">Account-sharded storage:</strong> Partitioned stored events by customer account to prevent noisy neighbors from creating hot partitions and to keep account-scoped lookups fast as volume scales.
                 </li>
               </ul>
             </article>
@@ -224,7 +224,7 @@
               How I work
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-              Engineering principles shaped by operating multi-tenant platforms under real production load.
+              Engineering principles shaped by operating large-scale backend platforms under real production load.
             </p>
           </div>
 
@@ -280,7 +280,7 @@
               <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Runtime</p>
               <h3 class="mt-2.5 text-lg font-medium tracking-tight text-ink">Java &amp; Node.js</h3>
               <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                High-throughput backend services, APIs, and multi-tenant platform primitives built for long-term maintainability.
+                High-throughput backend services, APIs, and distributed platform primitives built for long-term maintainability.
               </p>
             </div>
 
@@ -296,7 +296,7 @@
               <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Data</p>
               <h3 class="mt-2.5 text-lg font-medium tracking-tight text-ink">DynamoDB &amp; OpenSearch</h3>
               <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                CQRS storage models, tenant-sharded NoSQL access patterns, and low-latency search under heavy read/write volume.
+                CQRS storage models, account-sharded NoSQL access patterns, and low-latency search under heavy read/write volume.
               </p>
             </div>
 

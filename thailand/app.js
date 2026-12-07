@@ -4,49 +4,72 @@ const svgNS = "http://www.w3.org/2000/svg";
 
 const MAPS = {
   krabi: {
-    label: "Krabi Coast",
-    waterBg: "#d6ecea",
+    label: "Krabi · Andaman Coast",
+    waterBg: "#b9ebe8",
     svg: `
-      <rect width="720" height="500" fill="#d6ecea" />
-      <!-- Subtle Andaman bathymetry -->
-      <path d="M0 160 C120 190 190 280 230 390 C250 445 250 480 240 500 H0 Z" fill="#c7e4e2" />
-      <path d="M0 245 C95 270 155 340 175 435 L180 500 H0 Z" fill="#b8dcd9" />
+      <defs>
+        <linearGradient id="andaman-sea" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#9fe4e2" />
+          <stop offset="55%" stop-color="#bfece9" />
+          <stop offset="100%" stop-color="#d7f3f0" />
+        </linearGradient>
+        <linearGradient id="krabi-land" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fbf3df" />
+          <stop offset="100%" stop-color="#f2e6c8" />
+        </linearGradient>
+      </defs>
+      <rect width="720" height="500" fill="url(#andaman-sea)" />
+      <!-- Tropical Andaman bathymetry & shallows -->
+      <path d="M0 135 C120 170 205 270 245 385 C265 440 260 478 248 500 H0 Z" fill="#8ad9d7" opacity="0.45" />
+      <path d="M0 240 C95 268 158 340 178 435 L184 500 H0 Z" fill="#6cc8c6" opacity="0.35" />
+      <!-- Gentle wave shimmer -->
+      <path d="M26 392 Q52 385 78 392 T130 392" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+      <path d="M58 432 Q84 425 110 432 T162 432" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+      <path d="M188 308 Q210 302 232 308 T276 308" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
       <!-- Mainland Krabi -->
       <path
-        fill="#f2ead9"
-        stroke="#cbbda0"
-        stroke-width="1.5"
+        fill="url(#krabi-land)"
+        stroke="#d5c095"
+        stroke-width="1.6"
         d="M238 0 H720 V500 H478 C462 456 472 418 446 392 C416 364 410 330 388 312 C360 288 332 296 300 284 C266 272 246 250 236 226 C224 198 202 186 196 154 C190 120 218 68 238 0 Z"
       />
-      <!-- Inland karst hills -->
-      <path d="M474 134 L514 88 L554 134 Z" fill="#cedbc6" />
-      <path d="M500 134 L530 100 L562 134 Z" fill="#bfd0b5" />
-      <ellipse cx="624" cy="368" rx="68" ry="52" fill="#dce5cf" opacity="0.8" />
+      <!-- Sandy Ao Nang / Nopparat shoreline glow -->
+      <path d="M210 182 C226 218 250 258 302 280 C328 290 356 286 382 306" fill="none" stroke="#ffe4a8" stroke-width="6" stroke-linecap="round" opacity="0.7" />
+      <!-- Lush tropical inland hills & jungle -->
+      <path d="M472 136 L514 84 L556 136 Z" fill="#a8cf9f" />
+      <path d="M500 136 L532 96 L566 136 Z" fill="#8fbe86" />
+      <ellipse cx="624" cy="368" rx="70" ry="54" fill="#c7dfb9" opacity="0.75" />
+      <circle cx="634" cy="350" r="18" fill="#5fd1b8" opacity="0.38" />
       <!-- Railay Limestone Peninsula -->
       <path
-        fill="#efe4cc"
-        stroke="#c4b391"
-        stroke-width="1.5"
+        fill="#f7eccf"
+        stroke="#d2bc90"
+        stroke-width="1.6"
         d="M342 316 C374 304 424 316 446 344 C462 364 450 398 424 418 C406 432 394 454 370 452 C346 450 342 426 334 404 C324 378 316 340 342 316 Z"
       />
+      <!-- Phra Nang & Railay West golden sand arcs -->
+      <path d="M332 346 C326 368 330 388 336 404" fill="none" stroke="#ffd88a" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+      <path d="M352 444 C368 454 388 452 400 440" fill="none" stroke="#ffd88a" stroke-width="5" stroke-linecap="round" opacity="0.85" />
       <!-- Railay karst cliffs -->
-      <path d="M366 362 L386 334 L404 362 Z" fill="#cbbda0" opacity="0.65" />
-      <path d="M388 364 L412 332 L434 364 Z" fill="#bfb092" opacity="0.6" />
-      <!-- Hong Islands & Pakbia -->
+      <path d="M366 364 L386 332 L406 364 Z" fill="#a4c69a" opacity="0.75" />
+      <path d="M388 366 L414 330 L436 366 Z" fill="#8cb684" opacity="0.7" />
+      <!-- Hong Islands & glowing emerald lagoon + Pakbia sandbar -->
+      <circle cx="114" cy="136" r="44" fill="#77d8d4" opacity="0.28" />
       <path
-        fill="#efe4cc"
-        stroke="#c4b391"
-        stroke-width="1.4"
+        fill="#f7eccf"
+        stroke="#cfb88b"
+        stroke-width="1.5"
         d="M84 128 C92 104 126 102 140 120 C152 136 140 162 118 164 C94 166 78 148 84 128 Z"
       />
-      <circle cx="114" cy="136" r="11" fill="#9fd2cf" />
-      <ellipse cx="196" cy="84" rx="22" ry="13" fill="#efe4cc" stroke="#c4b391" stroke-width="1.4" />
-      <ellipse cx="164" cy="172" rx="10" ry="7" fill="#efe4cc" stroke="#c4b391" stroke-width="1.2" />
+      <circle cx="114" cy="136" r="12" fill="#3fd0b5" opacity="0.78" />
+      <ellipse cx="196" cy="84" rx="24" ry="13" fill="#f7eccf" stroke="#cfb88b" stroke-width="1.5" />
+      <path d="M180 86 Q196 90 212 84" fill="none" stroke="#ffd88a" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="164" cy="172" rx="10" ry="7" fill="#f7eccf" stroke="#cfb88b" stroke-width="1.2" />
       <!-- Krabi River -->
       <path
         d="M492 246 C504 282 496 318 476 356"
         fill="none"
-        stroke="#a8d5d3"
+        stroke="#88d3d1"
         stroke-width="12"
         stroke-linecap="round"
       />
@@ -54,7 +77,7 @@ const MAPS = {
       <path
         d="M310 238 C382 232 442 238 504 248 C538 254 558 232 566 212"
         fill="none"
-        stroke="#d8ccb4"
+        stroke="#decda8"
         stroke-width="2"
         stroke-dasharray="4 4"
       />
@@ -69,41 +92,53 @@ const MAPS = {
     ],
   },
   bangkok: {
-    label: "Bangkok",
-    waterBg: "#ebe6d9",
+    label: "Bangkok · Chao Phraya",
+    waterBg: "#f6ecd8",
     svg: `
-      <rect width="720" height="500" fill="#efe9dc" />
-      <!-- Urban district blocks -->
-      <ellipse cx="222" cy="232" rx="88" ry="102" fill="#e5dcc9" />
-      <ellipse cx="368" cy="214" rx="94" ry="88" fill="#e6decb" />
-      <ellipse cx="436" cy="368" rx="96" ry="74" fill="#e5dcc9" />
-      <!-- Lumpini Park -->
-      <rect x="406" y="294" width="54" height="36" rx="10" fill="#c7d8be" stroke="#adc2a3" stroke-width="1.2" />
+      <defs>
+        <linearGradient id="bkk-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fbf3e1" />
+          <stop offset="100%" stop-color="#f2e4c9" />
+        </linearGradient>
+        <linearGradient id="chao-phraya" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#84cad4" />
+          <stop offset="50%" stop-color="#9ad5dd" />
+          <stop offset="100%" stop-color="#76bcc9" />
+        </linearGradient>
+      </defs>
+      <rect width="720" height="500" fill="url(#bkk-bg)" />
+      <!-- Warm sunlit district zones -->
+      <ellipse cx="222" cy="232" rx="90" ry="104" fill="#f1e1c0" opacity="0.85" />
+      <ellipse cx="368" cy="214" rx="96" ry="90" fill="#f3e5c7" opacity="0.85" />
+      <ellipse cx="436" cy="368" rx="98" ry="76" fill="#f1e0c0" opacity="0.85" />
+      <!-- Lush Lumphini Park -->
+      <rect x="406" y="294" width="56" height="38" rx="12" fill="#a8d5a2" stroke="#85ba80" stroke-width="1.4" />
       <!-- Chao Phraya River -->
       <path
         d="M174 0 C168 62 128 118 124 176 C120 228 158 268 176 312 C192 352 178 418 156 500"
         fill="none"
-        stroke="#b2d6db"
-        stroke-width="34"
+        stroke="url(#chao-phraya)"
+        stroke-width="36"
         stroke-linecap="round"
       />
       <path
         d="M174 0 C168 62 128 118 124 176 C120 228 158 268 176 312 C192 352 178 418 156 500"
         fill="none"
-        stroke="#7eb0b8"
-        stroke-width="1.5"
-        stroke-linecap="round"
+        stroke="#ffffff"
+        stroke-width="2"
+        stroke-dasharray="10 14"
+        opacity="0.45"
       />
       <!-- BTS / Expressway east corridor -->
       <path
         d="M242 292 L352 238 L454 246 L640 262"
         fill="none"
-        stroke="#d4c9b4"
+        stroke="#d9c39a"
         stroke-width="2"
         stroke-dasharray="4 4"
       />
       <!-- Suvarnabhumi zone -->
-      <rect x="606" y="226" width="76" height="72" rx="14" fill="#e3dac7" stroke="#cbbda0" stroke-width="1.2" />
+      <rect x="606" y="226" width="76" height="72" rx="16" fill="#efe0c2" stroke="#d4ba8b" stroke-width="1.3" />
     `,
     ghosts: [
       { x: 14, y: 48, text: "Chao Phraya", thai: "แม่น้ำเจ้าพระยา", water: true },
@@ -163,9 +198,9 @@ const DAYS = [
     summary:
       "Land at Krabi at 12:20, check into the Ao Nang Airbnb after 14:00, pick up water gear, and catch sunset at Nopparat Thara or dinner at The Hilltop.",
     map: "krabi",
-    color: "#0d6e6e",
-    soft: "rgba(13, 110, 110, 0.1)",
-    border: "rgba(13, 110, 110, 0.28)",
+    color: "#0b8585",
+    soft: "rgba(11, 133, 133, 0.11)",
+    border: "rgba(11, 133, 133, 0.3)",
     callout:
       "Pai Plong Beach is walk/view only right now — not a swim stop due to construction at the old Centara site.",
     stops: [
@@ -249,9 +284,9 @@ const DAYS = [
     summary:
       "Early 08:00 longtail to beat tour boats at Phra Nang, walking-street lunch, East Railay Viewpoint scramble, and Railay West until the ~18:00 return.",
     map: "krabi",
-    color: "#156d80",
-    soft: "rgba(21, 109, 128, 0.1)",
-    border: "rgba(21, 109, 128, 0.28)",
+    color: "#0e79a3",
+    soft: "rgba(14, 121, 163, 0.11)",
+    border: "rgba(14, 121, 163, 0.3)",
     tide: "Low tide ~11:40 — best window for optional Tonsai / Bat Cave low-tide walk. Last longtail back ~18:00.",
     stops: [
       {
@@ -370,9 +405,9 @@ const DAYS = [
     summary:
       "10:00 Thai cooking class, low-tide walk on Nopparat Thara sandbar, beachfront massage on Soi 17, sunset drinks, and the free 19:00 fire show.",
     map: "krabi",
-    color: "#c4563a",
-    soft: "rgba(196, 86, 58, 0.1)",
-    border: "rgba(196, 86, 58, 0.28)",
+    color: "#e05a36",
+    soft: "rgba(224, 90, 54, 0.11)",
+    border: "rgba(224, 90, 54, 0.3)",
     tide: "Low tide 12:52 — time the Nopparat Thara sandbar walk right after cooking class.",
     stops: [
       {
@@ -488,9 +523,9 @@ const DAYS = [
     summary:
       "Full-day Hong Islands boat trip timed to the tides (lagoon first, Pakbia near 14:00 low), evening scooter pickup, and Ao Nang Landmark Night Market.",
     map: "krabi",
-    color: "#1b7466",
-    soft: "rgba(27, 116, 102, 0.1)",
-    border: "rgba(27, 116, 102, 0.28)",
+    color: "#0f8b6d",
+    soft: "rgba(15, 139, 109, 0.11)",
+    border: "rgba(15, 139, 109, 0.3)",
     tide: "Tide order: Hong Lagoon first (~09:30–11:00) → Pakbia sandbar near the ~14:00 low tide.",
     callout:
       "Early night after Landmark Night Market — no Khaothong Hill run this evening so you're fresh for Tuesday's pre-dawn Tiger Cave climb.",
@@ -596,9 +631,9 @@ const DAYS = [
     summary:
       "Pre-dawn scooter ride to climb 1,237 steps for sunrise at Tiger Cave Temple, swim at Emerald Pool, optional Hot Springs, and ~142–145 km loop back.",
     map: "krabi",
-    color: "#b8731a",
-    soft: "rgba(184, 115, 26, 0.11)",
-    border: "rgba(184, 115, 26, 0.3)",
+    color: "#d67e16",
+    soft: "rgba(214, 126, 22, 0.12)",
+    border: "rgba(214, 126, 22, 0.32)",
     returns: "airbnb",
     callout:
       "Total inland loop is ~142–145 km. Carry your physical driving licence + IDP, and pack tonight for Wednesday's 06:45–07:00 airport departure.",
@@ -1005,14 +1040,18 @@ function renderTabs() {
   krabiGroup.className = "chapter-group";
   const krabiLabel = document.createElement("span");
   krabiLabel.className = "chapter-label";
-  krabiLabel.textContent = "Krabi";
+  const krabiDot = document.createElement("i");
+  krabiDot.className = "chapter-dot krabi";
+  krabiLabel.append(krabiDot, "Krabi");
   krabiGroup.append(krabiLabel);
 
   const bkkGroup = document.createElement("div");
   bkkGroup.className = "chapter-group";
   const bkkLabel = document.createElement("span");
   bkkLabel.className = "chapter-label";
-  bkkLabel.textContent = "Bangkok";
+  const bkkDot = document.createElement("i");
+  bkkDot.className = "chapter-dot bangkok";
+  bkkLabel.append(bkkDot, "Bangkok");
   bkkGroup.append(bkkLabel);
 
   DAYS.forEach((day) => {

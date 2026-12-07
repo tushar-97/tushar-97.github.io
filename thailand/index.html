@@ -15,71 +15,112 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#itinerary">Skip to the day's stops</a>
 
-    <header class="hero">
-      <div class="hero-top">
-        <a class="back-link" href="../">← Tushar Aggarwal</a>
-        <p class="trip-stamp">Dec 18–25, 2026 · 8 Days · Krabi &amp; Bangkok</p>
+    <header class="hero-band">
+      <div class="hero-scenery" aria-hidden="true">
+        <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="sky-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe7c2" stop-opacity="0.72" />
+              <stop offset="52%" stop-color="#fff4e0" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#c4ece8" stop-opacity="0.7" />
+            </linearGradient>
+            <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffbe5c" stop-opacity="0.65" />
+              <stop offset="60%" stop-color="#ff9966" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ff9966" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="sea-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#69c7c2" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#0b8585" stop-opacity="0.08" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="360" fill="url(#sky-grad)" />
+          <circle cx="1090" cy="96" r="140" fill="url(#sun-glow)" />
+          <circle cx="1090" cy="96" r="38" fill="#ffcf75" opacity="0.62" />
+          <!-- Distant Andaman limestone karsts -->
+          <path d="M0 300 Q110 245 190 282 T390 278 Q460 220 535 286 T780 288 Q850 232 920 278 T1180 286 Q1280 238 1440 280 V360 H0 Z" fill="#8bcac5" opacity="0.24" />
+          <path d="M58 312 C88 228 134 218 164 282 C192 254 226 266 254 312 Z" fill="#4f9b97" opacity="0.18" />
+          <path d="M980 314 C1018 222 1068 206 1112 288 C1140 250 1184 256 1218 314 Z" fill="#4f9b97" opacity="0.16" />
+          <!-- Calm Andaman shoreline -->
+          <rect x="0" y="302" width="1440" height="58" fill="url(#sea-grad)" />
+          <path d="M0 314 Q180 306 360 314 T720 314 T1080 314 T1440 314" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.55" />
+          <path d="M0 330 Q220 322 440 330 T880 330 T1320 330 L1440 330" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.35" />
+        </svg>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="thai-script" lang="th">กระบี่ · กรุงเทพฯ</span>
-            <span>Andaman Coast to Chao Phraya</span>
-          </p>
-          <h1>Limestone bays, night markets &amp; rooftop dusk.</h1>
-          <p class="lead">
-            Five days based in Ao Nang for Railay, Hong Islands, and an inland
-            scooter loop, followed by two nights in Bangkok before flying home
-            via Taipei.
-          </p>
+      <div class="hero">
+        <div class="hero-top">
+          <a class="back-link" href="../">← Tushar Aggarwal</a>
+          <p class="trip-stamp">Dec 18–25, 2026 · 8 Days · Krabi &amp; Bangkok</p>
         </div>
 
-        <aside class="base-card" aria-label="Booked base">
-          <div class="base-head">
-            <span>Booked base</span>
-            <span class="pill pill-booked">Confirmed</span>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="thai-script" lang="th">กระบี่ · กรุงเทพฯ</span>
+              <span>Andaman Coast to Chao Phraya</span>
+            </p>
+            <h1>Limestone bays, night markets &amp; rooftop dusk.</h1>
+            <p class="lead">
+              Five sun-drenched days based in Ao Nang for Railay, Hong Islands,
+              and an inland scooter loop, followed by two nights in Bangkok
+              before flying home via Taipei.
+            </p>
+            <div class="vibe-chips" aria-label="Trip highlights">
+              <span>5 nights Ao Nang</span>
+              <span>2 nights Bangkok</span>
+              <span>Longtails &amp; lagoons</span>
+              <span>Rooftop sunset</span>
+            </div>
           </div>
-          <ul class="base-list">
-            <li>
-              <span class="mono">6E1069</span>
-              <div>
-                <strong>Delhi → Krabi</strong>
-                <small>Fri Dec 18 · 06:30–12:20 · IndiGo</small>
-              </div>
-            </li>
-            <li>
-              <span class="mono">TG242</span>
-              <div>
-                <strong>Krabi → Bangkok</strong>
-                <small>Wed Dec 23 · 09:35–11:00 · Thai Airways</small>
-              </div>
-            </li>
-            <li>
-              <span class="mono">JX742+32</span>
-              <div>
-                <strong>BKK → TPE → SEA</strong>
-                <small>Fri Dec 25 · 13:45 → 15:05 PST · Starlux</small>
-              </div>
-            </li>
-            <li class="base-stays">
-              <span class="mono">STAYS</span>
-              <div>
-                <strong>Ao Nang Airbnb</strong> <small>(Dec 18–23)</small> ·
-                <strong>Conrad Bangkok</strong> <small>(Dec 23–25)</small>
-              </div>
-            </li>
-          </ul>
-          <p class="base-footnote">
-            Nothing else is booked yet — unbooked &amp; unverified items are
-            flagged below.
-          </p>
-        </aside>
+
+          <aside class="base-card" aria-label="Booked base">
+            <div class="ticket-ribbon" aria-hidden="true"></div>
+            <div class="base-head">
+              <span>Booked base · Boarding pass</span>
+              <span class="pill pill-booked">Confirmed</span>
+            </div>
+            <ul class="base-list">
+              <li>
+                <span class="mono">6E1069</span>
+                <div>
+                  <strong>Delhi → Krabi</strong>
+                  <small>Fri Dec 18 · 06:30–12:20 · IndiGo</small>
+                </div>
+              </li>
+              <li>
+                <span class="mono">TG242</span>
+                <div>
+                  <strong>Krabi → Bangkok</strong>
+                  <small>Wed Dec 23 · 09:35–11:00 · Thai Airways</small>
+                </div>
+              </li>
+              <li>
+                <span class="mono">JX742+32</span>
+                <div>
+                  <strong>BKK → TPE → SEA</strong>
+                  <small>Fri Dec 25 · 13:45 → 15:05 PST · Starlux</small>
+                </div>
+              </li>
+              <li class="base-stays">
+                <span class="mono">STAYS</span>
+                <div>
+                  <strong>Ao Nang Airbnb</strong> <small>(Dec 18–23)</small> ·
+                  <strong>Conrad Bangkok</strong> <small>(Dec 23–25)</small>
+                </div>
+              </li>
+            </ul>
+            <p class="base-footnote">
+              Nothing else is booked yet — unbooked &amp; unverified items are
+              flagged below.
+            </p>
+          </aside>
+        </div>
       </div>
     </header>
 
@@ -303,6 +344,6 @@
       <a href="../">Back to home</a>
     </footer>
 
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>

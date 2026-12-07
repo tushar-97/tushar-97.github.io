@@ -700,6 +700,10 @@ button:focus-visible {
   transform: rotate(0deg);
 }
 
+.tide-strip[hidden] {
+  display: none;
+}
+
 .tide-strip {
   display: flex;
   flex-wrap: wrap;

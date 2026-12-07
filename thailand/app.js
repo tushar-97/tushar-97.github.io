@@ -236,7 +236,7 @@ const DAYS = [
     stops: [
       {
         place: "kbv",
-        short: "KBV Airport",
+        short: "Krabi Airport",
         anchor: "n",
         time: "Land 12:20",
         status: "booked",
@@ -248,7 +248,7 @@ const DAYS = [
         tags: ["IndiGo 6E1069", "Taxi to Ao Nang"],
         mapQuery: "Krabi International Airport",
         toNext: { mode: "air", label: "Taxi · ~45 min" },
-        leg: "Taxi / Grab · ~40–45 min from KBV to Ao Nang",
+        leg: "Taxi / Grab · ~40–45 min from Krabi Airport to Ao Nang",
       },
       {
         place: "airbnb",
@@ -328,7 +328,7 @@ const DAYS = [
         brief: "Shared longtail boat to Railay, 100 THB/person one-way.",
         detail:
           "Buy tickets at the south-end boat booth. Leaving around 08:00 gets you onto Phra Nang before the midday island-hopping crowd.",
-        tags: ["100 THB/pp", "Cash"],
+        tags: ["100 THB/person", "Cash"],
         mapQuery: "Ao Nang Longtail Boat Service Club",
         toNext: { mode: "sea", label: "Longtail · 15 min" },
         leg: "Shared longtail · ~15 min · 100 THB/person one-way",
@@ -403,7 +403,7 @@ const DAYS = [
         brief: "Relax on Railay West and catch the longtail back before ~18:00.",
         detail:
           "Don't cut it too close — shared boats wrap up around 18:00 and prices jump after dusk.",
-        tags: ["Last return ~18:00", "100 THB/pp"],
+        tags: ["Last return ~18:00", "100 THB/person"],
         mapQuery: "Railay West Beach, Krabi",
         toNext: { mode: "air", label: "Optional Grab" },
         leg: "Longtail to Ao Nang, then optional Grab · ~25 min to Krabi Town",
@@ -446,12 +446,12 @@ const DAYS = [
         anchor: "n",
         time: "10:00 slot",
         status: "todo",
-        statusLabel: "To book · 900 THB/pp",
+        statusLabel: "To book · 900 THB/person",
         name: "Morning Thai Cooking Class",
         brief: "Authentic Thai Cooking School 3-dish (Pad Thai + soup + salad) — 900 THB/person.",
         detail:
           "Primary pick is Authentic Thai Cooking School (900 THB/person, 1,800 THB for two) for the 10:00 3-dish slot. Confirm seats in advance; Smart Cook 5-dish is the fallback.",
-        tags: ["900 THB/pp", "Pad Thai + soup + salad", "Fallback: Smart Cook"],
+        tags: ["900 THB/person", "Pad Thai + soup + salad", "Fallback: Smart Cook"],
         url: "https://authenticthaikrabi.com/",
         urlLabel: "authenticthaikrabi.com ↗",
         mapQuery: "Authentic Thai Cooking School Ao Nang",
@@ -567,12 +567,12 @@ const DAYS = [
         kind: "home",
         time: "~07:30 pickup",
         status: "todo",
-        statusLabel: "To book · 2,800 THB/pp",
+        statusLabel: "To book · 2,800 THB/person",
         name: "Hong Islands Shared Tour (8 hours)",
-        brief: "Preferred: Krabi VIP Tour (max 12) — 2,500 tour + 300 park fee = 2,800 THB/pp all-in (5,600 THB for two).",
+        brief: "Preferred: Krabi VIP Tour (max 12) — 2,500 tour + 300 park fee = 2,800 THB/person all-in (5,600 THB for two).",
         detail:
           "Krabi VIP Tour is the preferred operator (max 12 guests) at 2,800 THB/person all-in (2,500 tour + 300 park fee = 5,600 THB total for two). Bring dry bag, water sandals, and phone pouch.",
-        tags: ["Krabi VIP Tour", "2,800 THB/pp all-in", "5,600 THB total"],
+        tags: ["Krabi VIP Tour", "2,800 THB/person all-in", "5,600 THB total"],
         mapQuery: "Ao Nang, Krabi",
         subs: [
           {
@@ -706,7 +706,7 @@ const DAYS = [
         brief: "Cool off with a swim in the mineral pool; Blue Pool add-on if open.",
         detail:
           "Entry is 400 THB/person. Walk the forest trail up to the Blue Pool if it's open on the day.",
-        tags: ["400 THB/pp", "Blue Pool if open"],
+        tags: ["400 THB/person", "Blue Pool if open"],
         mapQuery: "Emerald Pool, Krabi",
         toNext: { mode: "road", label: "15–20 min (opt.)" },
         leg: "Scooter · ~15–20 min to Khlong Thom Hot Springs (if time allows)",
@@ -723,7 +723,7 @@ const DAYS = [
         brief: "Natural thermal cascades, ~15–20 min from Emerald Pool (200 THB/person).",
         detail:
           "Only add if you're ahead of schedule and still have energy for the highway ride back to Ao Nang before dusk.",
-        tags: ["200 THB/pp", "Optional"],
+        tags: ["200 THB/person", "Optional"],
         mapQuery: "Khlong Thom Hot Spring Waterfall, Krabi",
         leg: "Scooter · ~1h 15m back to Ao Nang (~142–145 km total loop) · pack & early night",
       },
@@ -747,7 +747,7 @@ const DAYS = [
     stops: [
       {
         place: "kbv_origin",
-        short: "KBV → BKK",
+        short: "Krabi Airport",
         anchor: "w",
         time: "06:45–09:35",
         status: "booked",
@@ -755,15 +755,15 @@ const DAYS = [
         name: "Leave Ao Nang → Krabi Airport (KBV)",
         brief: "Leave Ao Nang ~06:45–07:00 for Thai Airways TG242 (09:35–11:00).",
         detail:
-          "Return scooter / check out of the Ao Nang Airbnb and allow ~45 min to reach KBV with comfortable buffer before the 09:35 departure.",
+          "Return scooter / check out of the Ao Nang Airbnb and allow ~45 min to reach Krabi Airport with comfortable buffer before the 09:35 departure.",
         tags: ["Thai TG242", "09:35–11:00"],
         mapQuery: "Krabi International Airport",
         toNext: { mode: "air", label: "TG242 · 1h 25m" },
-        leg: "Flight TG242 · 09:35 KBV → 11:00 BKK",
+        leg: "Flight TG242 · 09:35 Krabi → 11:00 Bangkok",
       },
       {
         place: "bkk",
-        short: "BKK Airport",
+        short: "Suvarnabhumi",
         anchor: "n",
         time: "Land 11:00",
         status: "booked",
@@ -779,7 +779,7 @@ const DAYS = [
       },
       {
         place: "conrad",
-        short: "Conrad BKK",
+        short: "Conrad",
         anchor: "n",
         kind: "home",
         time: "Check-in 15:00",
@@ -858,7 +858,7 @@ const DAYS = [
     id: "thu24",
     chapter: "bangkok",
     date: "Thu 24",
-    theme: "BKK Shopping & Rooftop",
+    theme: "Bangkok Shopping",
     kicker: "Thursday · Dec 24 · Bangkok",
     title: "Shopping corridor, sunset rooftop & speakeasy",
     summary:
@@ -871,7 +871,7 @@ const DAYS = [
     stops: [
       {
         place: "conrad",
-        short: "Conrad BKK",
+        short: "Conrad",
         anchor: "e",
         kind: "home",
         time: "Morning",
@@ -989,7 +989,7 @@ const DAYS = [
     stops: [
       {
         place: "conrad",
-        short: "Conrad BKK",
+        short: "Conrad",
         anchor: "w",
         kind: "home",
         time: "Leave 10:15–11:00",
@@ -1006,16 +1006,16 @@ const DAYS = [
       },
       {
         place: "bkk",
-        short: "BKK → TPE → SEA",
+        short: "Suvarnabhumi",
         anchor: "n",
         time: "Depart 13:45",
         status: "booked",
         statusLabel: "Booked · JX742 + JX32",
         name: "Suvarnabhumi Airport (BKK) → Home",
-        brief: "Starlux JX742 (13:45 → 18:25 TPE), then JX32 (20:30 → 15:05 PST SEA).",
+        brief: "Starlux JX742 (13:45 → 18:25 Taipei), then JX32 (20:30 → 15:05 PST Seattle).",
         detail:
           "2h 05m airside layover in Taipei — no Taiwan visa required. Keep passport and valid H1B visa stamp ready for Seattle reentry.",
-        tags: ["Starlux JX742 + JX32", "Airside TPE", "H1B reentry"],
+        tags: ["Starlux JX742 + JX32", "Airside Taipei", "H1B reentry"],
         mapQuery: "Suvarnabhumi Airport, Bangkok",
         subs: [
           {
@@ -1239,6 +1239,7 @@ function renderMap(day) {
     tideStrip.append(tag, text);
   } else {
     tideStrip.hidden = true;
+    tideStrip.textContent = "";
   }
 
   document.getElementById("map-viewport").style.background = mapSpec.waterBg;

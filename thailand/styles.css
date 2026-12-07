@@ -1123,6 +1123,13 @@ button:focus-visible {
   color: var(--ink);
 }
 
+.ref-card a {
+  color: var(--day);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Footer */
 .colophon {
   display: flex;

@@ -381,17 +381,21 @@ const DAYS = [
         anchor: "n",
         time: "10:00 slot",
         status: "todo",
-        statusLabel: "To book · Unverified",
+        statusLabel: "To book · 900 THB/pp",
         name: "Morning Thai Cooking Class",
-        brief: "Authentic Thai Cooking School 3-dish (Pad Thai + soup + salad).",
+        brief: "Authentic Thai Cooking School 3-dish (Pad Thai + soup + salad) — 900 THB/person.",
         detail:
-          "Provider availability and seats for Dec 20 are still unverified. Smart Cook 5-dish is the fallback option if Authentic Thai is full or unavailable.",
-        tags: ["Pad Thai + soup + salad", "Fallback: Smart Cook"],
+          "Primary pick is Authentic Thai Cooking School (900 THB/person, 1,800 THB for two) for the 10:00 3-dish slot. Confirm seats in advance; Smart Cook 5-dish is the fallback.",
+        tags: ["900 THB/pp", "Pad Thai + soup + salad", "Fallback: Smart Cook"],
+        url: "https://authenticthaikrabi.com/",
+        urlLabel: "authenticthaikrabi.com ↗",
         mapQuery: "Authentic Thai Cooking School Ao Nang",
         subs: [
           {
             name: "Primary: Authentic Thai Cooking School",
-            note: "3-dish morning session (10:00 slot): Pad Thai main + soup + salad.",
+            note: "3-dish morning session (10:00 slot): Pad Thai main + soup + salad · 900 THB/person.",
+            url: "https://authenticthaikrabi.com/",
+            urlLabel: "Website ↗",
             mapQuery: "Authentic Thai Cooking School Ao Nang",
           },
           {
@@ -498,12 +502,12 @@ const DAYS = [
         kind: "home",
         time: "~07:30 pickup",
         status: "todo",
-        statusLabel: "To book",
+        statusLabel: "To book · 2,800 THB/pp",
         name: "Hong Islands Shared Tour (8 hours)",
-        brief: "Preferred: Krabi VIP Tour (max 12) — 6,200 THB total for two incl. park fees.",
+        brief: "Preferred: Krabi VIP Tour (max 12) — 2,800 THB/person + 600 THB park fees (6,200 THB total).",
         detail:
-          "Compare the three operator tiers before booking. Bring dry bag, water sandals, phone pouch, and cash for park fees if not bundled.",
-        tags: ["8 hours", "Max 12 preferred"],
+          "Krabi VIP Tour is the preferred operator (max 12 guests). Bring dry bag, water sandals, phone pouch, and cash for national park fees if not bundled.",
+        tags: ["Krabi VIP Tour", "2,800 THB/pp", "Max 12"],
         mapQuery: "Ao Nang, Krabi",
         subs: [
           {
@@ -556,13 +560,15 @@ const DAYS = [
         anchor: "e",
         time: "Evening",
         status: "todo",
-        statusLabel: "To book",
-        name: "Scooter Pickup / Delivery",
-        brief: "PCX 160 or NMAX 155 preferred for two-up; cash deposit, no passport hold.",
+        statusLabel: "To book · 450 THB/day",
+        name: "Scooter Pickup — Krabi Moto Rentals",
+        brief: "450 THB/day from krabimotorentals.com; PCX 160 or NMAX 155 preferred for two-up.",
         detail:
-          "Book with Bikago, MotoKrabi, or Byklo. Do a slow walk-around video of existing scratches and tires at pickup, and check helmets for Tuesday's pre-dawn start.",
-        tags: ["PCX 160 / NMAX 155", "No passport hold", "Video condition"],
-        mapQuery: "Ao Nang Scooter Rental, Krabi",
+          "Confirm cash deposit (no passport hold) and pickup/delivery timing. Do a slow walk-around video of existing scratches and tires at pickup, and check helmets for Tuesday's pre-dawn start.",
+        tags: ["450 THB/day", "PCX 160 / NMAX 155", "No passport hold", "Video condition"],
+        url: "https://www.krabimotorentals.com/",
+        urlLabel: "krabimotorentals.com ↗",
+        mapQuery: "Krabi Moto Rentals Ao Nang",
         toNext: { mode: "road" },
         leg: "Short ride · ~5–10 min to Ao Nang Landmark",
       },
@@ -1285,30 +1291,55 @@ function renderPanel(day) {
           const sNote = document.createElement("p");
           sNote.textContent = sub.note;
           subLi.append(sName, sNote);
-          if (sub.mapQuery) {
-            const link = document.createElement("a");
-            link.className = "map-link";
-            link.href = gmapsHref(sub.mapQuery);
-            link.target = "_blank";
-            link.rel = "noreferrer";
-            link.textContent = "Google Maps ↗";
-            subLi.append(link);
+          if (sub.url || sub.mapQuery) {
+            const subLinks = document.createElement("div");
+            subLinks.className = "map-link-row";
+            if (sub.url) {
+              const siteLink = document.createElement("a");
+              siteLink.className = "map-link";
+              siteLink.href = sub.url;
+              siteLink.target = "_blank";
+              siteLink.rel = "noreferrer";
+              siteLink.textContent = sub.urlLabel || "Website ↗";
+              subLinks.append(siteLink);
+            }
+            if (sub.mapQuery) {
+              const link = document.createElement("a");
+              link.className = "map-link";
+              link.href = gmapsHref(sub.mapQuery);
+              link.target = "_blank";
+              link.rel = "noreferrer";
+              link.textContent = "Google Maps ↗";
+              subLinks.append(link);
+            }
+            subLi.append(subLinks);
           }
           subList.append(subLi);
         });
         body.append(subList);
       }
 
-      if (stop.mapQuery) {
+      if (stop.url || stop.mapQuery) {
         const linkRow = document.createElement("div");
         linkRow.className = "map-link-row";
-        const link = document.createElement("a");
-        link.className = "map-link";
-        link.href = gmapsHref(stop.mapQuery);
-        link.target = "_blank";
-        link.rel = "noreferrer";
-        link.textContent = "Open in Google Maps ↗";
-        linkRow.append(link);
+        if (stop.url) {
+          const siteLink = document.createElement("a");
+          siteLink.className = "map-link";
+          siteLink.href = stop.url;
+          siteLink.target = "_blank";
+          siteLink.rel = "noreferrer";
+          siteLink.textContent = stop.urlLabel || "Book / Website ↗";
+          linkRow.append(siteLink);
+        }
+        if (stop.mapQuery) {
+          const link = document.createElement("a");
+          link.className = "map-link";
+          link.href = gmapsHref(stop.mapQuery);
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.textContent = "Open in Google Maps ↗";
+          linkRow.append(link);
+        }
         body.append(linkRow);
       }
 

@@ -32,7 +32,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/tailwind.css?v=22" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=23" />
 </head>
 <body class="bg-paper text-ink antialiased selection:bg-ink selection:text-paper">
   <a
@@ -49,8 +49,9 @@
         Tushar Aggarwal
       </a>
       <nav aria-label="Primary" class="flex items-center gap-4 text-[13px] text-ink-muted sm:gap-8 sm:text-sm">
+        <a href="#writing" class="hover:text-ink transition-colors">Writing</a>
         <a href="#approach" class="hover:text-ink transition-colors">Approach</a>
-        <a href="#capabilities" class="hover:text-ink transition-colors">Capabilities</a>
+        <a href="#capabilities" class="hidden sm:inline hover:text-ink transition-colors">Capabilities</a>
         <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
       </nav>
     </div>
@@ -115,12 +116,60 @@
       </dl>
     </section>
 
-    <!-- 01 · Approach -->
+    <!-- 01 · Writing -->
+    <section id="writing" class="border-t border-hairline">
+      <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-24">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+          <div class="md:col-span-4">
+            <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">01 · Writing</p>
+            <h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink">
+              Technical notes
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+              Architectural case studies on distributed systems, throughput bottlenecks, and production trade-offs.
+            </p>
+          </div>
+
+          <div class="md:col-span-8">
+            <a
+              href="writing/notification-fan-out/"
+              class="group block rounded-lg border border-hairline bg-white p-6 transition-colors hover:border-neutral-300 sm:p-8"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">
+                <span>Distributed Systems &middot; Case Study</span>
+                <span>5 min read</span>
+              </div>
+              <h3 class="mt-3 font-serif text-2xl font-normal tracking-[-0.015em] text-ink group-hover:opacity-75 transition-opacity">
+                Scaling Personalized Notification Fan-Out to 500,000 Recipients
+              </h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">
+                Re-architecting a multi-tenant event notification pipeline around bounded transformations: streaming lookups, dense DynamoDB batching, 64-way deterministic sharding, and a BullMQ Flow dependency graph.
+              </p>
+              <div class="mt-5 flex flex-col gap-3 border-t border-hairline pt-4 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                  <span><strong class="font-medium text-ink">500k</strong> recipients</span>
+                  <span><strong class="font-medium text-ink">~100&times;</strong> fewer middle-stage jobs</span>
+                  <span><strong class="font-medium text-ink">&minus;27.9%</strong> end-to-end time</span>
+                </div>
+                <span class="inline-flex items-center gap-1 font-medium text-ink whitespace-nowrap">
+                  Read write-up
+                  <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Approach -->
     <section id="approach" class="border-t border-hairline">
       <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-24">
         <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           <div class="md:col-span-4">
-            <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">01 · Approach</p>
+            <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">02 · Approach</p>
             <h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink">
               How I work
             </h2>
@@ -162,12 +211,12 @@
       </div>
     </section>
 
-    <!-- 02 · Capabilities -->
+    <!-- 03 · Capabilities -->
     <section id="capabilities" class="border-t border-hairline">
       <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-24">
         <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           <div class="md:col-span-4">
-            <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">02 · Capabilities</p>
+            <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">03 · Capabilities</p>
             <h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink">
               Technical foundation
             </h2>

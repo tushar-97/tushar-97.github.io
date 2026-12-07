@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scaling Personalized Notification Fan-Out to 500,000 Recipients — Tushar Aggarwal</title>
+  <meta
+    name="description"
+    content="Re-architecting a multi-tenant notification fan-out pipeline around bounded transformations, 64-way deterministic sharding, dense DynamoDB batching, and BullMQ Flow dependency graphs."
+  />
+  <meta property="og:title" content="Scaling Personalized Notification Fan-Out to 500,000 Recipients" />
+  <meta
+    property="og:description"
+    content="Compacting the middle of a multi-tenant delivery pipeline: 500k recipients validated, ~100x fewer middle-stage jobs, and 27.9% faster end-to-end runtime."
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.tusharaggarwal.com/writing/notification-fan-out/" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BF278FJ2ZC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-BF278FJ2ZC");
+  </script>
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../assets/tailwind.css?v=23" />
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-ink selection:text-paper">
+  <a
+    href="#article"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"
+  >
+    Skip to article
+  </a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-hairline/80 bg-paper/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <a href="../../" class="whitespace-nowrap text-[15px] font-medium tracking-tight text-ink hover:opacity-75 transition-opacity">
+        Tushar Aggarwal
+      </a>
+      <nav aria-label="Article navigation" class="flex items-center gap-4 text-[13px] text-ink-muted sm:gap-8 sm:text-sm">
+        <a href="../../" class="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.5 8h-9m0 0L7 4.5M3.5 8 7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="../../#contact" class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:px-8 sm:pt-24">
+    <!-- Article Header -->
+    <header>
+      <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">
+        Systems Write-Up <span class="mx-2 text-hairline" aria-hidden="true">/</span> Distributed Systems <span class="mx-2 text-hairline" aria-hidden="true">/</span> 5 min read
+      </p>
+
+      <h1 class="mt-5 font-serif text-3xl font-normal leading-[1.12] tracking-[-0.025em] text-ink sm:text-5xl">
+        Scaling Personalized Notification Fan-Out to 500,000 Recipients
+      </h1>
+
+      <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg sm:leading-[1.65]">
+        Re-architecting a multi-tenant event notification pipeline around bounded transformations, 64-way deterministic sharding, dense DynamoDB batching, and a BullMQ Flow dependency graph.
+      </p>
+
+      <!-- Outcome Metrics -->
+      <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-hairline py-6 sm:grid-cols-4">
+        <div>
+          <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Validated Scale</dt>
+          <dd class="mt-1 font-serif text-2xl text-ink">500,000</dd>
+          <p class="mt-0.5 text-xs text-ink-subtle">recipients / event</p>
+        </div>
+        <div>
+          <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Middle-Stage Jobs</dt>
+          <dd class="mt-1 font-serif text-2xl text-ink">~100&times;</dd>
+          <p class="mt-0.5 text-xs text-ink-subtle">500k down to ~5k</p>
+        </div>
+        <div>
+          <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">End-to-End Time</dt>
+          <dd class="mt-1 font-serif text-2xl text-ink">&minus;27.9%</dd>
+          <p class="mt-0.5 text-xs text-ink-subtle">7m 47s to 5m 36s</p>
+        </div>
+        <div>
+          <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Delivery Failures</dt>
+          <dd class="mt-1 font-serif text-2xl text-ink">0</dd>
+          <p class="mt-0.5 text-xs text-ink-subtle">across 1,000 instances</p>
+        </div>
+      </dl>
+    </header>
+
+    <!-- Body -->
+    <article class="mt-12 space-y-12 text-[15.5px] leading-[1.78] text-ink-muted sm:text-base sm:leading-[1.82]">
+      <!-- Section 1 -->
+      <section>
+        <h2 class="font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[1.7rem]">
+          The problem
+        </h2>
+        <p class="mt-4">
+          A single infrastructure event can affect many service instances and customer tenants at the same time. Each affected person needs to receive <strong class="font-medium text-ink">one personalized notification</strong> listing every impacted tenant they belong to&mdash;not one email per tenant.
+        </p>
+        <p class="mt-4">
+          I wrote the original pipeline as well. It worked fine at smaller audiences, but its core assumptions broke down as we pushed toward 500,000 recipients per event:
+        </p>
+        <ul class="mt-4 space-y-2.5 pl-5 list-disc marker:text-ink-subtle">
+          <li>
+            <strong class="font-medium text-ink">Premature fan-out:</strong> Work split into per-tenant and per-recipient jobs far too early in the pipeline, creating an oversized job graph before payloads were even ready.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Under-filled database I/O and unbounded memory:</strong> Lookups issued many small database requests and held large result sets in memory.
+          </li>
+          <li>
+            <strong class="font-medium text-ink">Time-based completion:</strong> The pipeline inferred that audience lookup had finished using an expiring Redis counter, treating elapsed time as proof of completion.
+          </li>
+        </ul>
+        <p class="mt-4">
+          Because the bottleneck was structural, horizontal scaling did not help: adding pods only ran the same oversized work graph in more places.
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section>
+        <h2 class="font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[1.7rem]">
+          Compacting the middle of the pipeline
+        </h2>
+        <p class="mt-4">
+          The key architectural change was separating <em class="italic text-ink">delivery granularity</em> from <em class="italic text-ink">processing granularity</em>. The final 500,000 personalized deliveries still need to be individual and independently retryable, but the middle of the pipeline does not. I re-architected the pipeline around bounded transformations.
+        </p>
+
+        <!-- Minimal Pipeline Schematic -->
+        <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-4">
+          <div class="rounded-lg border border-hairline bg-white p-4">
+            <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">01 &middot; Lookup</p>
+            <p class="mt-1.5 text-sm font-medium text-ink">Paginated &amp; batched</p>
+            <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+              Flush at 5k distinct keys. 100-key DynamoDB reads, 25-item writes.
+            </p>
+          </div>
+          <div class="rounded-lg border border-hairline bg-white p-4">
+            <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">02 &middot; Shard</p>
+            <p class="mt-1.5 text-sm font-medium text-ink">64 deterministic shards</p>
+            <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+              Fragments capped at 100 users and 350 KB (&lt;400 KB limit).
+            </p>
+          </div>
+          <div class="rounded-lg border border-hairline bg-white p-4">
+            <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">03 &middot; Build</p>
+            <p class="mt-1.5 text-sm font-medium text-ink">~5,000 builder jobs</p>
+            <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+              Parallel shard merge; up to 100 recipients per builder job.
+            </p>
+          </div>
+          <div class="rounded-lg border border-hairline bg-white p-4">
+            <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">04 &middot; Deliver</p>
+            <p class="mt-1.5 text-sm font-medium text-ink">500k individual sends</p>
+            <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+              Independently retryable, at-least-once delivery per recipient.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section>
+        <h2 class="font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[1.7rem]">
+          Technical design
+        </h2>
+
+        <div class="mt-6 space-y-8">
+          <div>
+            <h3 class="text-base font-medium text-ink">1. Streaming lookups and dense DynamoDB batching</h3>
+            <p class="mt-2">
+              Lookups read paginated sources and flush whenever a worker accumulates <strong class="font-medium text-ink">5,000 distinct keys</strong>, so memory usage scales with the flush buffer rather than the total audience size. DynamoDB reads are packed across tenant boundaries into full <strong class="font-medium text-ink">100-key batch requests</strong>, and writes into <strong class="font-medium text-ink">25-item batches</strong>. When DynamoDB throttles a request, only the unprocessed items are retried rather than re-running the entire batch.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-medium text-ink">2. Deterministic 64-way sharding and size-bounded fragments</h3>
+            <p class="mt-2">
+              Because a single recipient can appear across multiple pages and service instances, partial records need a reliable rendezvous point. A stable hash routes each recipient to one of <strong class="font-medium text-ink">64 deterministic shards</strong>, guaranteeing that partial hits from different pages or instances always land in the same shard.
+            </p>
+            <p class="mt-3">
+              Partial recipients are persisted as DynamoDB fragments capped at <strong class="font-medium text-ink">100 recipients and 350 KB</strong>&mdash;safely below DynamoDB&rsquo;s 400 KB item limit. A merge step then reads each shard in parallel to reconstruct every recipient&rsquo;s complete, deduplicated list of affected tenants.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-medium text-ink">3. Batched payload building</h3>
+            <p class="mt-2">
+              Instead of enqueueing one payload-builder job per recipient, each builder processes up to <strong class="font-medium text-ink">100 recipients</strong>. This compacted middle-stage queue volume by roughly <strong class="font-medium text-ink">100&times;</strong>, from ~500,000 jobs down to ~5,000. Exact user-and-tenant metadata is fetched in bulk and carried forward through the builder, eliminating the old per-recipient tenant query.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-medium text-ink">4. Deterministic completion with BullMQ Flows</h3>
+            <p class="mt-2">
+              I replaced the TTL-based Redis completion counter with a <strong class="font-medium text-ink">BullMQ Flow dependency graph</strong>. The dispatch parent job is released only after every lookup child job succeeds, guaranteeing that a partial audience is never dispatched. Elapsed time is no longer treated as proof of completion, and failures retry cleanly at page, batch, or job granularity instead of restarting the entire wave.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section>
+        <h2 class="font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[1.7rem]">
+          Validation and results
+        </h2>
+        <p class="mt-4">
+          I load-tested the production-shaped path in a dev environment with <strong class="font-medium text-ink">500,000 seeded recipients across 1,000 service instances</strong>. Every one of the 500,000 notifications completed with zero delivery failures. End-to-end runtime dropped <strong class="font-medium text-ink">27.9%</strong>, from <strong class="font-medium text-ink">7m 47s to 5m 36s</strong> against an internal 5-minute target.
+        </p>
+        <p class="mt-4">
+          I also explicitly documented the pipeline&rsquo;s delivery semantics as <strong class="font-medium text-ink">at-least-once</strong> rather than exactly-once, making retry behavior and downstream expectations clear to operators and consumers.
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section>
+        <h2 class="font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[1.7rem]">
+          Remaining bottlenecks and follow-up plan
+        </h2>
+        <p class="mt-4">
+          With the structural job explosion removed, profiling surfaced the next set of real infrastructure constraints separating 5m 36s from the 5-minute target:
+        </p>
+
+        <div class="mt-6 divide-y divide-hairline border-y border-hairline">
+          <div class="py-4 sm:grid sm:grid-cols-12 sm:gap-6">
+            <p class="text-sm font-medium text-ink sm:col-span-5">DynamoDB write throttling</p>
+            <p class="mt-1 text-sm text-ink-muted sm:col-span-7 sm:mt-0">
+              Observed during peak fragment persistence. Plan: pre-warm DynamoDB write capacity ahead of bursty fan-out waves.
+            </p>
+          </div>
+          <div class="py-4 sm:grid sm:grid-cols-12 sm:gap-6">
+            <p class="text-sm font-medium text-ink sm:col-span-5">Redis primary CPU saturation</p>
+            <p class="mt-1 text-sm text-ink-muted sm:col-span-7 sm:mt-0">
+              Triggered during bulk enqueue of the final delivery wave. Plan: resize the Redis primary to add headroom for queue mutations.
+            </p>
+          </div>
+          <div class="py-4 sm:grid sm:grid-cols-12 sm:gap-6">
+            <p class="text-sm font-medium text-ink sm:col-span-5">Lookup phase (~43% of runtime)</p>
+            <p class="mt-1 text-sm text-ink-muted sm:col-span-7 sm:mt-0">
+              Dominated total wall-clock time. Plan: introduce an authoritative tenant-to-instance mapping, dual-written and reconciled before cutover, alongside targeted delivery-throughput increases.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Box -->
+      <section class="rounded-xl border border-hairline bg-white p-6 sm:p-8">
+        <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">Summary</p>
+        <ul class="mt-4 space-y-3 pl-5 text-sm leading-relaxed text-ink-muted list-disc marker:text-ink-subtle sm:text-[15px]">
+          <li>
+            Re-architected a multi-tenant notification fan-out pipeline to scale to 500k personalized recipients per event using streaming lookups (5k flush buffer), dense DynamoDB batching (100-key reads, 25-item writes), 64-way deterministic hash sharding, and size-bounded fragments (100 users / 350 KB).
+          </li>
+          <li>
+            Cut middle-stage queue jobs ~100&times; (~500k to ~5k) via batched payload construction while keeping final delivery individual and retryable, and replaced a TTL-based Redis counter with a BullMQ Flow dependency graph so partial audiences are never dispatched.
+          </li>
+          <li>
+            Validated at 500k recipients across 1,000 instances with zero delivery failures, reducing runtime by 27.9% (to 5m 36s) and profiling the remaining bottlenecks (DynamoDB throttling, Redis CPU, lookup time) with concrete remediation plans.
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <!-- Bottom Navigation -->
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8 text-sm">
+      <a href="../../" class="inline-flex items-center gap-1.5 font-medium text-ink hover:opacity-75 transition-opacity">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M12.5 8h-9m0 0L7 4.5M3.5 8 7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Back to home</span>
+      </a>
+      <a href="mailto:info@tusharaggarwal.com" class="text-ink-muted hover:text-ink transition-colors">
+        Discuss this write-up &rarr;
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline">
+    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-ink-subtle sm:flex-row sm:items-center sm:px-8">
+      <p>&copy; 2026 Tushar Aggarwal &middot; Seattle, WA</p>
+      <div class="flex items-center gap-6">
+        <a href="https://www.linkedin.com/in/tushar-aggarwal/" target="_blank" rel="noreferrer" class="hover:text-ink transition-colors">
+          LinkedIn
+        </a>
+        <a href="mailto:info@tusharaggarwal.com" class="hover:text-ink transition-colors">
+          Email
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

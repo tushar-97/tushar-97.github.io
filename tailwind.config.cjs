@@ -3,7 +3,7 @@ const containerQueries = require("@tailwindcss/container-queries");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./writing/**/*.html"],
+  content: ["./index.html"],
   theme: {
     extend: {
       colors: {

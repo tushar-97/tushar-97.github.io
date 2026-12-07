@@ -32,7 +32,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/tailwind.css?v=23" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=24" />
 </head>
 <body class="bg-paper text-ink antialiased selection:bg-ink selection:text-paper">
   <a
@@ -49,7 +49,7 @@
         Tushar Aggarwal
       </a>
       <nav aria-label="Primary" class="flex items-center gap-4 text-[13px] text-ink-muted sm:gap-8 sm:text-sm">
-        <a href="#writing" class="hover:text-ink transition-colors">Writing</a>
+        <a href="#work" class="hover:text-ink transition-colors">Work</a>
         <a href="#approach" class="hover:text-ink transition-colors">Approach</a>
         <a href="#capabilities" class="hidden sm:inline hover:text-ink transition-colors">Capabilities</a>
         <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
@@ -116,49 +116,124 @@
       </dl>
     </section>
 
-    <!-- 01 · Writing -->
-    <section id="writing" class="border-t border-hairline">
+    <!-- 01 · Selected Work -->
+    <section id="work" class="border-t border-hairline">
       <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-24">
         <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           <div class="md:col-span-4">
-            <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">01 · Writing</p>
+            <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle">01 · Selected Work</p>
             <h2 class="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink">
-              Technical notes
+              Systems &amp; architecture
             </h2>
             <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-              Architectural case studies on distributed systems, throughput bottlenecks, and production trade-offs.
+              Selected backend architecture problems focused on scale, clean trade-offs, and predictable production behavior.
             </p>
           </div>
 
-          <div class="md:col-span-8">
-            <a
-              href="writing/notification-fan-out/"
-              class="group block rounded-lg border border-hairline bg-white p-6 transition-colors hover:border-neutral-300 sm:p-8"
-            >
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">
-                <span>Distributed Systems &middot; Case Study</span>
-                <span>5 min read</span>
-              </div>
-              <h3 class="mt-3 font-serif text-2xl font-normal tracking-[-0.015em] text-ink group-hover:opacity-75 transition-opacity">
-                Scaling Personalized Notification Fan-Out to 500,000 Recipients
-              </h3>
-              <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">
-                Re-architecting a multi-tenant event notification pipeline around bounded transformations: streaming lookups, dense DynamoDB batching, 64-way deterministic sharding, and a BullMQ Flow dependency graph.
+          <div class="md:col-span-8 space-y-6">
+            <!-- Case Study 1: Notification Fan-Out -->
+            <article class="rounded-lg border border-hairline bg-white p-6 sm:p-8">
+              <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">
+                Distributed Systems &middot; High-Scale Fan-Out
               </p>
-              <div class="mt-5 flex flex-col gap-3 border-t border-hairline pt-4 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-                  <span><strong class="font-medium text-ink">500k</strong> recipients</span>
-                  <span><strong class="font-medium text-ink">~100&times;</strong> fewer middle-stage jobs</span>
-                  <span><strong class="font-medium text-ink">&minus;27.9%</strong> end-to-end time</span>
+
+              <h3 class="mt-3 font-serif text-2xl font-normal leading-snug tracking-[-0.015em] text-ink sm:text-[1.7rem]">
+                Scaling Personalized Notifications to 500,000 Recipients
+              </h3>
+
+              <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">
+                When a single platform event impacts many customer accounts at once, every person still expects one tailored message&mdash;not a flood of duplicate alerts. I built the original pipeline and later re-architected it after realizing that splitting work per-recipient too early meant adding more servers only multiplied queue and database overhead.
+              </p>
+
+              <!-- Key Outcomes -->
+              <dl class="mt-6 grid grid-cols-2 gap-4 border-y border-hairline py-5 sm:grid-cols-4">
+                <div>
+                  <dt class="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-subtle">Scale</dt>
+                  <dd class="mt-1 font-serif text-xl text-ink">500,000</dd>
+                  <p class="text-[11px] text-ink-subtle">personalized sends</p>
                 </div>
-                <span class="inline-flex items-center gap-1 font-medium text-ink whitespace-nowrap">
-                  Read write-up
-                  <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                <div>
+                  <dt class="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-subtle">Queue Volume</dt>
+                  <dd class="mt-1 font-serif text-xl text-ink">~100&times; less</dd>
+                  <p class="text-[11px] text-ink-subtle">~500k down to ~5k</p>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-subtle">End-to-End</dt>
+                  <dd class="mt-1 font-serif text-xl text-ink">&minus;27.9%</dd>
+                  <p class="text-[11px] text-ink-subtle">faster completion</p>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-subtle">Reliability</dt>
+                  <dd class="mt-1 font-serif text-xl text-ink">0 failures</dd>
+                  <p class="text-[11px] text-ink-subtle">at 500k load test</p>
+                </div>
+              </dl>
+
+              <!-- Big Engineering Ideas -->
+              <ul class="mt-6 space-y-3 pl-4 text-sm leading-relaxed text-ink-muted list-disc marker:text-ink-subtle">
+                <li>
+                  <strong class="font-medium text-ink">Compact the middle, keep delivery granular:</strong> Batched intermediate aggregation and payload building (~100&times; fewer queue jobs) while keeping final delivery per-recipient and independently retryable.
+                </li>
+                <li>
+                  <strong class="font-medium text-ink">Bounded memory &amp; deterministic convergence:</strong> Streamed lookups in fixed-size buffers and hash-sharded partial results across 64 shards so scattered records for the same person always merge cleanly in parallel.
+                </li>
+                <li>
+                  <strong class="font-medium text-ink">Correctness over timeouts:</strong> Replaced an expiring timer-based completion check with a job dependency graph, ensuring partial audiences are never dispatched and failures retry locally instead of restarting the wave.
+                </li>
+              </ul>
+
+              <!-- Optional Deep-Dive Details for Technical Readers -->
+              <details class="group mt-6 border-t border-hairline pt-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink select-none hover:opacity-75 transition-opacity [&::-webkit-details-marker]:hidden">
+                  <span>Implementation details &amp; bottlenecks</span>
+                  <svg class="h-4 w-4 text-ink-subtle transition-transform duration-200 group-open:rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                </span>
-              </div>
-            </a>
+                </summary>
+
+                <div class="mt-5 grid grid-cols-1 gap-3 text-sm leading-relaxed text-ink-muted sm:grid-cols-2">
+                  <div class="rounded-md border border-hairline bg-paper p-3.5">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Batching &amp; Storage Limits</p>
+                    <p class="mt-1.5">
+                      Flushed lookups at 5,000 keys, packed DynamoDB reads (100 keys) and writes (25 items) with partial-throttle retries, and capped shard fragments at 100 users / 350 KB (under DynamoDB&rsquo;s 400 KB limit).
+                    </p>
+                  </div>
+                  <div class="rounded-md border border-hairline bg-paper p-3.5">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Semantics &amp; Next Bottlenecks</p>
+                    <p class="mt-1.5">
+                      Validated end-to-end at 5m 36s (down from 7m 47s) with explicit at-least-once semantics and BullMQ Flows. Profiled remaining bottlenecks in DynamoDB write bursts, Redis enqueue CPU, and lookup latency.
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </article>
+
+            <!-- Case Study 2: CQRS Event Storage -->
+            <article class="rounded-lg border border-hairline bg-white p-6 sm:p-8">
+              <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">
+                Data Architecture &middot; CQRS &amp; Multi-Tenancy
+              </p>
+
+              <h3 class="mt-3 font-serif text-2xl font-normal leading-snug tracking-[-0.015em] text-ink sm:text-[1.7rem]">
+                Dual DynamoDB &amp; OpenSearch CQRS Model for Per-Tenant Event Timelines
+              </h3>
+
+              <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">
+                In a multi-tenant platform, one shared event can unfold on completely different schedules for different customers. Serving both high-throughput event ingestion and flexible customer-facing timeline queries from a single datastore forces painful trade-offs.
+              </p>
+
+              <ul class="mt-5 space-y-3 pl-4 text-sm leading-relaxed text-ink-muted list-disc marker:text-ink-subtle">
+                <li>
+                  <strong class="font-medium text-ink">Decoupled writes and reads (CQRS):</strong> Used DynamoDB as a fast, predictable write store and source of truth while projecting into OpenSearch for multi-attribute search and timeline views&mdash;keeping heavy queries from impacting ingestion.
+                </li>
+                <li>
+                  <strong class="font-medium text-ink">Independent per-tenant timelines:</strong> Modeled event state so a single underlying event can progress on distinct schedules per customer without cross-tenant coupling.
+                </li>
+                <li>
+                  <strong class="font-medium text-ink">Tenant-aware sharding:</strong> Partitioned stored events by tenant to prevent noisy neighbors from creating hot partitions and to keep customer-scoped lookups fast as volume scales.
+                </li>
+              </ul>
+            </article>
           </div>
         </div>
       </div>
@@ -244,9 +319,9 @@
 
             <div class="rounded-lg border border-hairline bg-white p-6 transition-colors hover:border-neutral-300">
               <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-subtle">Data</p>
-              <h3 class="mt-2.5 text-lg font-medium tracking-tight text-ink">DynamoDB</h3>
+              <h3 class="mt-2.5 text-lg font-medium tracking-tight text-ink">DynamoDB &amp; OpenSearch</h3>
               <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                Low-latency NoSQL data modeling, deliberate access patterns, and predictable performance under heavy read/write volume.
+                CQRS storage models, tenant-sharded NoSQL access patterns, and low-latency search under heavy read/write volume.
               </p>
             </div>
 

@@ -415,12 +415,8 @@ const DAYS = [
             mapQuery: "Hong Lagoon, Krabi",
           },
           {
-            name: "Preferred: Krabi VIP Tour (max 12)",
-            note: "2,500 THB/person all-in including the 300 THB park fee (5,000 THB total for two).",
-          },
-          {
-            name: "Alternatives if you want cheaper",
-            note: "Viator premium (max 20, ~$72/person + park fee) or standard local join (~1,100 THB/person + park fee).",
+            name: "Krabi VIP Tour (max 12)",
+            note: "2,500 THB/person all-in including the 300 THB park fee under TOUR INCLUDES (5,000 THB total for two).",
           },
         ],
         toNext: { mode: "sea", label: "Return late afternoon" },

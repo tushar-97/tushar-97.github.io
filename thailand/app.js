@@ -4,220 +4,111 @@ const svgNS = "http://www.w3.org/2000/svg";
 
 const MAPS = {
   krabi: {
-    label: "Krabi · Andaman Coast",
-    waterBg: "#8fe0df",
+    label: "Krabi Coast",
+    waterBg: "#b9ebe8",
     svg: `
       <defs>
         <linearGradient id="andaman-sea" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#5ecfd1" />
-          <stop offset="48%" stop-color="#8ae2e1" />
-          <stop offset="100%" stop-color="#c3f1ee" />
-        </linearGradient>
-        <linearGradient id="krabi-land" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff4d6" />
-          <stop offset="100%" stop-color="#f3dfae" />
+          <stop offset="0%" stop-color="#87dcdd" />
+          <stop offset="100%" stop-color="#c9f1ef" />
         </linearGradient>
       </defs>
       <rect width="720" height="500" fill="url(#andaman-sea)" />
-      <!-- Tropical Andaman depth rings -->
-      <path d="M0 120 C128 158 212 268 252 385 C272 442 264 478 252 500 H0 Z" fill="#3ebbc1" opacity="0.34" />
-      <path d="M0 235 C95 266 158 338 180 434 L188 500 H0 Z" fill="#1fa1ab" opacity="0.28" />
-      <!-- Surf ripples & wave shimmer -->
-      <path d="M24 392 Q52 384 80 392 T136 392" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-      <path d="M56 434 Q84 426 112 434 T168 434" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.52" />
-      <path d="M180 308 Q206 300 232 308 T284 308" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
-      <!-- Coastal turquoise shallows halo -->
-      <path
-        fill="none"
-        stroke="#ffffff"
-        stroke-width="10"
-        opacity="0.45"
-        d="M238 0 C218 68 190 120 196 154 C202 186 224 198 236 226 C246 250 266 272 300 284 C332 296 360 288 388 312 C410 330 416 364 446 392 C472 418 462 456 478 500"
-      />
+      <!-- Subtle depth contour -->
+      <path d="M0 185 C115 215 190 305 225 415 L235 500 H0 Z" fill="#6bc9cc" opacity="0.28" />
       <!-- Mainland Krabi -->
       <path
-        fill="url(#krabi-land)"
-        stroke="#d6b97d"
-        stroke-width="1.8"
+        fill="#faf0d7"
+        stroke="#dfcaa0"
+        stroke-width="1.5"
         d="M238 0 H720 V500 H478 C462 456 472 418 446 392 C416 364 410 330 388 312 C360 288 332 296 300 284 C266 272 246 250 236 226 C224 198 202 186 196 154 C190 120 218 68 238 0 Z"
       />
-      <!-- Golden Ao Nang & Nopparat beach strip -->
-      <path d="M210 182 C226 218 250 258 302 280 C328 290 356 286 382 306" fill="none" stroke="#ffcf6b" stroke-width="7" stroke-linecap="round" opacity="0.85" />
-      <!-- Lush tropical inland karst hills & jungle -->
-      <path d="M468 136 L514 80 L558 136 Z" fill="#8bc57d" />
-      <path d="M498 136 L532 94 L568 136 Z" fill="#6fb064" />
-      <ellipse cx="624" cy="368" rx="72" ry="56" fill="#b4da9f" opacity="0.78" />
-      <circle cx="634" cy="350" r="19" fill="#2cc7a8" opacity="0.5" />
-      <!-- Railay Limestone Peninsula + white surf halo -->
+      <!-- Soft inland greenery -->
+      <path d="M474 136 L514 88 L554 136 Z" fill="#b4d5a7" opacity="0.65" />
+      <ellipse cx="622" cy="372" rx="68" ry="52" fill="#cfe2be" opacity="0.55" />
+      <!-- Railay Peninsula -->
       <path
-        fill="none"
-        stroke="#ffffff"
-        stroke-width="9"
-        opacity="0.48"
-        d="M342 316 C374 304 424 316 446 344 C462 364 450 398 424 418 C406 432 394 454 370 452 C346 450 342 426 334 404 C324 378 316 340 342 316 Z"
+        fill="#faf0d7"
+        stroke="#dfcaa0"
+        stroke-width="1.5"
+        d="M332 322 C372 308 430 320 456 348 C474 368 462 406 434 428 C412 444 396 462 368 460 C340 458 334 432 326 408 C316 382 308 344 332 322 Z"
       />
+      <!-- Hong Islands & Pakbia -->
       <path
-        fill="#fff1cc"
-        stroke="#d4b578"
-        stroke-width="1.8"
-        d="M342 316 C374 304 424 316 446 344 C462 364 450 398 424 418 C406 432 394 454 370 452 C346 450 342 426 334 404 C324 378 316 340 342 316 Z"
-      />
-      <!-- Phra Nang & Railay West golden beaches -->
-      <path d="M332 346 C326 368 330 388 336 404" fill="none" stroke="#ffca5c" stroke-width="6" stroke-linecap="round" />
-      <path d="M352 444 C368 454 388 452 400 440" fill="none" stroke="#ffca5c" stroke-width="6" stroke-linecap="round" />
-      <!-- Railay karst cliffs -->
-      <path d="M366 364 L386 330 L406 364 Z" fill="#82be77" opacity="0.85" />
-      <path d="M388 366 L414 328 L436 366 Z" fill="#67a85d" opacity="0.8" />
-      <!-- Decorative tiny palm silhouettes -->
-      <g transform="translate(264 218)" fill="#2d7a4f" opacity="0.65">
-        <path d="M0 12 Q2 4 1 -2" stroke="#6b4c2a" stroke-width="1.8" fill="none" />
-        <path d="M1 -2 C-5 -6 -10 -4 -12 0 C-7 -1 -3 -1 1 -2 Z" />
-        <path d="M1 -2 C6 -7 12 -5 14 -1 C9 -2 5 -1 1 -2 Z" />
-        <path d="M1 -2 C-2 -9 4 -12 9 -10 C5 -7 3 -5 1 -2 Z" />
-      </g>
-      <!-- Tiny longtail boat in Andaman bay -->
-      <g transform="translate(248 358)" opacity="0.72">
-        <path d="M0 6 L18 6 C23 6 26 2 29 -2 L27 -3 C24 1 21 3 17 3 L2 3 Z" fill="#0d4a52" />
-        <path d="M27 -2 C30 0 30 3 28 5" fill="none" stroke="#ff6b4a" stroke-width="1.6" stroke-linecap="round" />
-      </g>
-      <!-- Hong Islands & glowing emerald lagoon + Pakbia sandbar -->
-      <circle cx="114" cy="136" r="46" fill="#32c9bd" opacity="0.3" />
-      <path
-        fill="#fff1cc"
-        stroke="#d2b478"
-        stroke-width="1.6"
+        fill="#faf0d7"
+        stroke="#dfcaa0"
+        stroke-width="1.4"
         d="M84 128 C92 104 126 102 140 120 C152 136 140 162 118 164 C94 166 78 148 84 128 Z"
       />
-      <circle cx="114" cy="136" r="13" fill="#20c9a8" opacity="0.88" />
-      <ellipse cx="196" cy="84" rx="25" ry="14" fill="#fff1cc" stroke="#d2b478" stroke-width="1.6" />
-      <path d="M179 86 Q196 90 213 84" fill="none" stroke="#ffca5c" stroke-width="4" stroke-linecap="round" />
-      <ellipse cx="164" cy="172" rx="10" ry="7" fill="#fff1cc" stroke="#d2b478" stroke-width="1.3" />
-      <!-- Krabi River -->
-      <path
-        d="M492 246 C504 282 496 318 476 356"
-        fill="none"
-        stroke="#63ced0"
-        stroke-width="12"
-        stroke-linecap="round"
-      />
-      <!-- Major inland road hint -->
-      <path
-        d="M310 238 C382 232 442 238 504 248 C538 254 558 232 566 212"
-        fill="none"
-        stroke="#d9be89"
-        stroke-width="2"
-        stroke-dasharray="4 4"
-      />
+      <circle cx="114" cy="136" r="11" fill="#63d1c2" opacity="0.7" />
+      <ellipse cx="196" cy="84" rx="22" ry="12" fill="#faf0d7" stroke="#dfcaa0" stroke-width="1.4" />
     `,
     ghosts: [
-      { x: 11, y: 74, text: "Andaman Sea", thai: "ทะเลอันดามัน", water: true },
-      { x: 16, y: 38, text: "Hong Islands", thai: "หมู่เกาะห้อง", water: false },
-      { x: 43, y: 26, text: "Ao Nang", thai: "อ่าวนาง", water: false },
-      { x: 54, y: 94, text: "Railay Peninsula", thai: "ไร่เลย์", water: false },
-      { x: 75, y: 12, text: "Tiger Cave", thai: "วัดถ้ำเสือ", water: false },
-      { x: 87, y: 63, text: "Khlong Thom", thai: "คลองท่อม", water: false },
+      { x: 14, y: 84, text: "Andaman Sea", water: true },
+      { x: 54, y: 95, text: "Railay", water: false },
     ],
   },
   bangkok: {
-    label: "Bangkok · Chao Phraya",
-    waterBg: "#fcecd0",
+    label: "Bangkok",
+    waterBg: "#f9edd7",
     svg: `
-      <defs>
-        <linearGradient id="bkk-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff4db" />
-          <stop offset="55%" stop-color="#fae6c0" />
-          <stop offset="100%" stop-color="#f6d8a8" />
-        </linearGradient>
-        <linearGradient id="chao-phraya" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#3eb5c4" />
-          <stop offset="50%" stop-color="#64cad4" />
-          <stop offset="100%" stop-color="#2fa2b5" />
-        </linearGradient>
-      </defs>
-      <rect width="720" height="500" fill="url(#bkk-bg)" />
-      <!-- Warm golden-hour district blocks -->
-      <ellipse cx="222" cy="232" rx="92" ry="106" fill="#f3d8a7" opacity="0.72" />
-      <ellipse cx="368" cy="214" rx="98" ry="90" fill="#f6dfba" opacity="0.78" />
-      <ellipse cx="436" cy="368" rx="98" ry="76" fill="#f2d6a6" opacity="0.72" />
-      <!-- Lush Lumphini Park -->
-      <rect x="406" y="294" width="58" height="38" rx="12" fill="#82c97e" stroke="#5da85a" stroke-width="1.5" />
-      <circle cx="424" cy="312" r="6" fill="#5da85a" opacity="0.55" />
-      <circle cx="446" cy="314" r="7" fill="#5da85a" opacity="0.45" />
+      <rect width="720" height="500" fill="#fbf2df" />
+      <!-- Lumphini Park -->
+      <rect x="408" y="294" width="54" height="36" rx="10" fill="#b8d9b0" opacity="0.8" />
       <!-- Chao Phraya River -->
       <path
-        d="M174 0 C168 62 128 118 124 176 C120 228 158 268 176 312 C192 352 178 418 156 500"
+        d="M166 0 C160 62 122 118 118 176 C114 228 150 268 168 312 C184 352 170 418 148 500"
         fill="none"
-        stroke="url(#chao-phraya)"
-        stroke-width="38"
+        stroke="#92d1d9"
+        stroke-width="32"
         stroke-linecap="round"
       />
-      <path
-        d="M174 0 C168 62 128 118 124 176 C120 228 158 268 176 312 C192 352 178 418 156 500"
-        fill="none"
-        stroke="#ffffff"
-        stroke-width="2.2"
-        stroke-dasharray="10 14"
-        opacity="0.5"
-      />
-      <!-- BTS / Expressway east corridor -->
-      <path
-        d="M242 292 L352 238 L454 246 L640 262"
-        fill="none"
-        stroke="#d6b479"
-        stroke-width="2"
-        stroke-dasharray="4 4"
-      />
       <!-- Suvarnabhumi zone -->
-      <rect x="606" y="226" width="76" height="72" rx="16" fill="#f2d6a5" stroke="#d4ad6d" stroke-width="1.4" />
+      <rect x="606" y="226" width="76" height="72" rx="16" fill="#f3e2c2" stroke="#e0c89c" stroke-width="1.2" />
     `,
     ghosts: [
-      { x: 14, y: 48, text: "Chao Phraya", thai: "แม่น้ำเจ้าพระยา", water: true },
-      { x: 30, y: 22, text: "Old City", thai: "รัตนโกสินทร์", water: false },
-      { x: 33, y: 70, text: "Chinatown", thai: "เยาวราช", water: false },
-      { x: 53, y: 18, text: "Pratunam · Siam", thai: "สยาม", water: false },
-      { x: 60, y: 63, text: "Lumphini", thai: "สวนลุมพินี", water: false },
-      { x: 58, y: 88, text: "Silom · Sathorn", thai: "สาทร", water: false },
-      { x: 89, y: 40, text: "Suvarnabhumi", thai: "สุวรรณภูมิ", water: false },
+      { x: 14, y: 66, text: "Chao Phraya", water: true },
+      { x: 89, y: 38, text: "Airport", water: false },
     ],
   },
 };
 
 const PLACES = {
   // Krabi
-  kbv: { x: 566, y: 210 },
-  airbnb: { x: 310, y: 238 },
-  nopparat: { x: 238, y: 196 },
-  aonang_pier: { x: 290, y: 282 },
-  phranang: { x: 374, y: 444 },
-  railay_walk: { x: 416, y: 396 },
-  east_viewpoint: { x: 472, y: 342 },
-  railay_west: { x: 326, y: 368 },
-  krabi_town: { x: 518, y: 264 },
-  cooking: { x: 388, y: 184 },
-  massage: { x: 312, y: 286 },
-  fire_show: { x: 268, y: 336 },
-  landmark: { x: 198, y: 256 },
+  kbv: { x: 576, y: 204 },
+  airbnb: { x: 312, y: 224 },
+  nopparat: { x: 238, y: 184 },
+  aonang_pier: { x: 266, y: 278 },
+  phranang: { x: 374, y: 450 },
+  railay_walk: { x: 432, y: 404 },
+  east_viewpoint: { x: 492, y: 334 },
+  railay_west: { x: 304, y: 374 },
+  krabi_town: { x: 536, y: 266 },
+  cooking: { x: 402, y: 174 },
+  massage: { x: 336, y: 288 },
+  fire_show: { x: 256, y: 344 },
+  landmark: { x: 192, y: 252 },
   hong_lagoon: { x: 114, y: 136 },
   pakbia: { x: 196, y: 84 },
-  scooter: { x: 366, y: 268 },
-  catalunya: { x: 348, y: 274 },
-  kodam: { x: 258, y: 294 },
-  khaothong_hill: { x: 248, y: 112 },
-  tiger_cave: { x: 514, y: 120 },
-  emerald_pool: { x: 634, y: 350 },
-  hot_springs: { x: 564, y: 432 },
+  scooter: { x: 378, y: 258 },
+  catalunya: { x: 360, y: 262 },
+  kodam: { x: 256, y: 300 },
+  khaothong_hill: { x: 236, y: 108 },
+  tiger_cave: { x: 516, y: 112 },
+  emerald_pool: { x: 638, y: 348 },
+  hot_springs: { x: 562, y: 438 },
 
   // Bangkok
-  kbv_origin: { x: 640, y: 426 },
+  kbv_origin: { x: 640, y: 428 },
   bkk: { x: 640, y: 262 },
-  conrad: { x: 454, y: 246 },
-  golden_mount: { x: 206, y: 168 },
-  yaowarat: { x: 242, y: 294 },
-  pratunam: { x: 374, y: 138 },
-  siam_corridor: { x: 346, y: 218 },
-  skywalk: { x: 298, y: 286 },
-  moon_bar: { x: 368, y: 398 },
-  fridge_bar: { x: 486, y: 368 },
+  conrad: { x: 472, y: 242 },
+  golden_mount: { x: 206, y: 158 },
+  yaowarat: { x: 238, y: 304 },
+  pratunam: { x: 376, y: 118 },
+  siam_corridor: { x: 344, y: 206 },
+  skywalk: { x: 284, y: 288 },
+  moon_bar: { x: 356, y: 408 },
+  fridge_bar: { x: 504, y: 372 },
 };
 
 const DAYS = [
@@ -1269,15 +1160,6 @@ function renderMap(day) {
       path.style.setProperty("--len", String(length));
       path.style.animationDelay = `${i * 75}ms`;
       path.classList.add("route-draw");
-    }
-
-    if (link.label) {
-      const badge = document.createElement("span");
-      badge.className = "route-badge";
-      badge.style.left = `${(mid.x / W) * 100}%`;
-      badge.style.top = `${(mid.y / H) * 100}%`;
-      badge.textContent = link.label;
-      pinNodes.push(badge);
     }
   }
 

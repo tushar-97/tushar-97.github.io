@@ -920,22 +920,23 @@ button:focus-visible {
 
 .pin-tag {
   position: absolute;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.96);
-  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(15, 48, 52, 0.14);
   color: var(--ink);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.25;
   white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(15, 48, 52, 0.12);
+  box-shadow: 0 2px 6px rgba(15, 48, 52, 0.08);
   pointer-events: none;
 }
 
 .pin[aria-current="true"] .pin-tag {
+  background: var(--day);
   border-color: var(--day);
-  color: var(--day);
+  color: #ffffff;
   font-weight: 700;
 }
 

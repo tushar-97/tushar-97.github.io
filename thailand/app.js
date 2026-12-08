@@ -605,7 +605,7 @@ const DAYS = [
     color: "#2b4570",
     soft: "rgba(43, 69, 112, 0.1)",
     border: "rgba(43, 69, 112, 0.28)",
-    tide: "Cross to Wat Arun by ~16:15 (last entry 17:30) · Tourist Boat ~17:30 (sunset 17:56) · Nai Mong Hoi Thod ~18:15 (closes 19:00).",
+    tide: "Cross to Wat Arun by ~16:15 (last entry 17:30) · Tha Tien east-bank sunset pause (~17:20–17:55, sunset 17:56) · Nai Mong Hoi Thod ~18:15 (closes 19:00).",
     callout:
       "Opium Bar is closed Wednesdays — stick to Tax Bar and Teens of Thailand. All Yaowarat crawl stops are Bib Gourmand & cash only (~50–250 THB/dish); skip the crab dishes.",
     stops: [
@@ -676,12 +676,12 @@ const DAYS = [
         place: "wat_arun",
         short: "Wat Arun",
         anchor: "w",
-        time: "Cross by ~16:15 · Boat ~17:30",
-        name: "Wat Arun (Temple of Dawn) & Sunset Boat",
-        brief: "200 THB/person (last entry 17:30, closes 18:00), then ~17:30 Tourist Boat south at sunset.",
+        time: "Cross ~16:15 · Sunset at Tha Tien",
+        name: "Wat Arun (Temple of Dawn) & Tha Tien Sunset",
+        brief: "200 THB/person (last entry 17:30), ferry back to Tha Tien for the free east-bank sunset view, then Tourist Boat to Ratchawong.",
         detail:
-          "Take the 5 THB cross-river ferry from Tha Tien pier by ~16:15 (last entry 17:30). Ferry back to Tha Tien by ~17:15 and board the Chao Phraya Tourist Boat around 17:30 (40 THB single or 150 THB day pass, ~every 30 min) — ride south past Wat Arun for the 17:56 sunset and disembark at Ratchawong pier.",
-        tags: ["200 THB/person", "Last entry 17:30", "Ferry 5 THB", "Tourist Boat 40 THB"],
+          "Take the 5 THB cross-river ferry from Tha Tien pier by ~16:15 (last entry 17:30). Ferry back to the Tha Tien east bank by ~17:20 to pause along the riverside pier/walkway as the sun sinks behind Wat Arun (17:56 sunset; floodlights flick on ~18:00), then hop on the southbound Chao Phraya Tourist Boat (40 THB single, sit upper-deck starboard side) to Ratchawong pier and walk into Yaowarat.",
+        tags: ["200 THB/person", "Tha Tien east-bank sunset", "Ferry 5 THB", "Tourist Boat 40 THB"],
         mapQuery: "Wat Arun, Bangkok",
         subs: [
           {
@@ -690,13 +690,18 @@ const DAYS = [
             mapQuery: "Wat Arun, Bangkok",
           },
           {
-            name: "Chao Phraya Tourist Boat at Sunset",
-            note: "Board at Tha Tien ~17:30 (40 THB single / 150 THB day pass, boats ~every 30 min). Ride south past Wat Arun at 17:56 sunset to Ratchawong pier, then walk into Yaowarat.",
+            name: "Tha Tien East-Bank Sunset Pause (~17:20–17:55)",
+            note: "Ferry back to Tha Tien and watch the 17:56 sunset sink behind Wat Arun's prang from the free east-bank riverside walkway/pier (temple floodlights turn on ~18:00).",
             mapQuery: "Tha Tien Pier, Bangkok",
+          },
+          {
+            name: "Chao Phraya Tourist Boat → Ratchawong Pier",
+            note: "Board southbound at Tha Tien (~17:50–18:00; 40 THB single / 150 THB day pass, ~every 30 min; sit upper-deck right side) to Ratchawong pier, then walk ~10 min into Yaowarat.",
+            mapQuery: "Ratchawong Pier, Bangkok",
           },
         ],
         toNext: { mode: "sea" },
-        leg: "Tourist Boat south past Wat Arun (17:56 sunset) → Ratchawong pier · walk to Yaowarat",
+        leg: "Southbound Tourist Boat from Tha Tien → Ratchawong pier · ~10 min walk to Yaowarat",
       },
       {
         place: "yaowarat",

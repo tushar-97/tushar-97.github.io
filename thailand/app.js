@@ -606,7 +606,7 @@ const DAYS = [
     color: "#2b4570",
     soft: "rgba(43, 69, 112, 0.1)",
     border: "rgba(43, 69, 112, 0.28)",
-    tide: "Wat Arun last entry 17:30 (closes 18:00) · Tourist Boat ~17:30 for 17:56 sunset · Nai Mong Hoi Thod closes 19:00.",
+    tide: "Cross to Wat Arun by ~16:15 (last entry 17:30) · Tourist Boat ~17:30 (sunset 17:56) · Nai Mong Hoi Thod ~18:15 (closes 19:00).",
     callout:
       "Opium Bar is closed Wednesdays — stick to Tax Bar and Teens of Thailand. All Yaowarat crawl stops are Bib Gourmand & cash only (~50–250 THB/dish); skip the crab dishes.",
     stops: [
@@ -663,7 +663,7 @@ const DAYS = [
         place: "wat_pho",
         short: "Wat Pho",
         anchor: "e",
-        time: "Afternoon",
+        time: "~15:15",
         name: "Wat Pho (Temple of the Reclining Buddha)",
         brief: "Entry 300 THB/person; open until 19:30.",
         detail:
@@ -677,17 +677,17 @@ const DAYS = [
         place: "wat_arun",
         short: "Wat Arun",
         anchor: "w",
-        time: "Before 17:30 last entry",
+        time: "Cross by ~16:15 · Boat ~17:30",
         name: "Wat Arun (Temple of Dawn) & Sunset Boat",
         brief: "200 THB/person (last entry 17:30, closes 18:00), then ~17:30 Tourist Boat south at sunset.",
         detail:
-          "Take the 5 THB cross-river ferry from Tha Tien pier to get in before 17:30. Return to Tha Tien and board the Chao Phraya Tourist Boat around 17:30 (40 THB single or 150 THB day pass, ~every 30 min) — ride south past Wat Arun for the 17:56 sunset and disembark at Ratchawong pier.",
+          "Take the 5 THB cross-river ferry from Tha Tien pier by ~16:15 (last entry 17:30). Ferry back to Tha Tien by ~17:15 and board the Chao Phraya Tourist Boat around 17:30 (40 THB single or 150 THB day pass, ~every 30 min) — ride south past Wat Arun for the 17:56 sunset and disembark at Ratchawong pier.",
         tags: ["200 THB/person", "Last entry 17:30", "Ferry 5 THB", "Tourist Boat 40 THB"],
         mapQuery: "Wat Arun, Bangkok",
         subs: [
           {
             name: "Wat Arun (Temple of Dawn)",
-            note: "Cross-river ferry from Tha Tien pier (5 THB). Entry 200 THB/person; enter before 17:30 last entry (closes 18:00).",
+            note: "Cross-river ferry from Tha Tien pier by ~16:15 (5 THB). Entry 200 THB/person; last entry 17:30, closes 18:00.",
             mapQuery: "Wat Arun, Bangkok",
           },
           {
@@ -703,7 +703,7 @@ const DAYS = [
         place: "yaowarat",
         short: "Yaowarat & Bars",
         anchor: "e",
-        time: "Evening (start before 19:00)",
+        time: "~18:15 (1st stop closes 19:00)",
         name: "Yaowarat Michelin Food Crawl & Chinatown Bars",
         brief: "Locked-in 6-stop Bib Gourmand crawl (cash only, 50–250 THB/dish), then Tax Bar & Teens of Thailand.",
         detail:

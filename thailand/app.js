@@ -229,13 +229,11 @@ const DAYS = [
     kicker: "Friday · Dec 18 · Krabi",
     title: "Arrive Ao Nang & Landmark Night Market",
     summary:
-      "Land at Krabi at 12:20, check into the Ao Nang Airbnb after 14:00, pick up water gear, catch sunset at Nopparat Thara, and browse Ao Nang Landmark Night Market.",
+      "Land at Krabi at 12:20, check into the Ao Nang Airbnb after 14:00, pick up water gear, and walk to Ao Nang Landmark Night Market exploring food, clothes, and the beach along the way.",
     map: "krabi",
     color: "#0b8585",
     soft: "rgba(11, 133, 133, 0.11)",
     border: "rgba(11, 133, 133, 0.3)",
-    callout:
-      "Pai Plong Beach is walk/view only right now — not a swim stop due to construction at the old Centara site.",
     stops: [
       {
         place: "kbv",
@@ -262,50 +260,13 @@ const DAYS = [
         status: "booked",
         statusLabel: "Booked · Dec 18–23",
         name: "Ao Nang Airbnb & Essentials Run",
-        brief: "Drop bags after 14:00 and pick up water gear along Ao Nang.",
+        brief: "Drop bags after 14:00 and pick up water gear before strolling toward the night market.",
         detail:
-          "Grab everything needed before Saturday's Railay longtail and Monday's Hong Islands boat day.",
+          "Grab grippy water sandals, a 10–20L waterproof dry bag, and a waterproof phone pouch ahead of Saturday's Railay longtail and Monday's Hong Islands boat day, then wander along the beach road exploring food and clothing shops on the way.",
         tags: ["Water sandals", "10–20L dry bag", "Phone pouch"],
         mapQuery: "Ao Nang, Krabi",
-        subs: [
-          {
-            name: "Water gear checklist",
-            note: "Grippy water sandals, 10–20L waterproof dry bag, and waterproof phone pouch.",
-          },
-          {
-            name: "Pai Plong Beach note",
-            note: "Walk and viewpoints only, not a swim stop — construction at the old Centara site.",
-            mapQuery: "Pai Plong Beach, Ao Nang",
-          },
-        ],
-        toNext: { mode: "road" },
-        leg: "Short walk or tuk-tuk · ~5–10 min to Nopparat Thara / Hilltop",
-      },
-      {
-        place: "nopparat",
-        short: "Sunset / Hilltop",
-        anchor: "n",
-        time: "Sunset",
-        name: "Nopparat Thara Beach or The Hilltop",
-        brief: "Easy first-evening sunset on the sand, or elevated drinks/dinner over the bay.",
-        detail:
-          "Pick whichever fits post-flight energy: stroll Nopparat Thara Beach for sunset, or head up to The Hilltop Ao Nang for panoramic bay views. (Khaothong Hill is moved to Tuesday sunset.)",
-        tags: ["Sunset"],
-        mapQuery: "Nopparat Thara Beach, Krabi",
-        subs: [
-          {
-            name: "Nopparat Thara Beach",
-            note: "Wide, quieter stretch west of Ao Nang Beach for an easy first sunset.",
-            mapQuery: "Nopparat Thara Beach, Krabi",
-          },
-          {
-            name: "The Hilltop Ao Nang",
-            note: "Hillside dinner option overlooking Ao Nang and the islands.",
-            mapQuery: "The Hilltop Ao Nang, Krabi",
-          },
-        ],
-        toNext: { mode: "road" },
-        leg: "Short walk / tuk-tuk · ~5–10 min to Ao Nang Landmark Night Market",
+        toNext: { mode: "road", label: "Walk & explore" },
+        leg: "Walk · explore food, clothes & the beach on the way to Landmark Night Market",
       },
       {
         place: "landmark",
@@ -313,10 +274,10 @@ const DAYS = [
         anchor: "w",
         time: "Evening",
         name: "Ao Nang Landmark Night Market",
-        brief: "First-night street food, snacks, and beachfront market browse.",
+        brief: "Walk in for street food, clothing stalls, and a relaxed first evening by the beach.",
         detail:
-          "Moved here from Monday — easy, low-effort first evening right near Nopparat Thara before Saturday's early Railay longtail.",
-        tags: ["Cash", "Street food"],
+          "Easy, low-effort first evening right along the beachfront strip — grab dinner and browse stalls before Saturday's early Railay longtail.",
+        tags: ["Cash", "Street food", "Clothes & beach"],
         mapQuery: "Ao Nang Landmark Night Market",
       },
     ],

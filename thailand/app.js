@@ -21,7 +21,7 @@ const MAPS = {
         fill="#faf0d7"
         stroke="#dfcaa0"
         stroke-width="1.5"
-        d="M238 0 H720 V500 H478 C462 456 472 418 446 392 C416 364 410 330 388 312 C360 288 332 296 300 284 C266 272 246 250 236 226 C224 198 202 186 196 154 C190 120 218 68 238 0 Z"
+        d="M232 0 H720 V500 H478 C462 456 472 418 446 392 C416 364 410 330 388 312 C360 292 332 292 296 286 C262 280 236 260 226 232 C216 204 202 186 198 154 C194 120 214 68 232 0 Z"
       />
       <!-- Soft inland greenery -->
       <path d="M474 136 L514 88 L554 136 Z" fill="#b4d5a7" opacity="0.65" />
@@ -74,41 +74,41 @@ const MAPS = {
 };
 
 const PLACES = {
-  // Krabi
-  kbv: { x: 576, y: 204 },
-  airbnb: { x: 312, y: 224 },
-  nopparat: { x: 238, y: 184 },
-  aonang_pier: { x: 266, y: 278 },
-  phranang: { x: 374, y: 450 },
-  railay_walk: { x: 432, y: 404 },
-  east_viewpoint: { x: 492, y: 334 },
-  railay_west: { x: 304, y: 374 },
-  krabi_town: { x: 536, y: 266 },
-  cooking: { x: 402, y: 174 },
-  massage: { x: 336, y: 288 },
-  fire_show: { x: 256, y: 344 },
-  landmark: { x: 192, y: 252 },
+  // Krabi — all coastal/inland stops positioned strictly on land
+  kbv: { x: 586, y: 210 },
+  airbnb: { x: 324, y: 224 },
+  nopparat: { x: 232, y: 196 },
+  aonang_pier: { x: 304, y: 276 },
+  phranang: { x: 378, y: 442 },
+  railay_walk: { x: 386, y: 386 },
+  east_viewpoint: { x: 440, y: 362 },
+  railay_west: { x: 336, y: 372 },
+  krabi_town: { x: 514, y: 262 },
+  cooking: { x: 404, y: 174 },
+  massage: { x: 334, y: 266 },
+  fire_show: { x: 276, y: 266 },
+  landmark: { x: 248, y: 224 },
   hong_lagoon: { x: 114, y: 136 },
   pakbia: { x: 196, y: 84 },
-  scooter: { x: 378, y: 258 },
-  catalunya: { x: 360, y: 262 },
-  kodam: { x: 256, y: 300 },
-  khaothong_hill: { x: 236, y: 108 },
-  tiger_cave: { x: 516, y: 112 },
-  emerald_pool: { x: 638, y: 348 },
-  hot_springs: { x: 562, y: 438 },
+  scooter: { x: 366, y: 246 },
+  catalunya: { x: 358, y: 266 },
+  kodam: { x: 282, y: 260 },
+  khaothong_hill: { x: 248, y: 92 },
+  tiger_cave: { x: 520, y: 118 },
+  emerald_pool: { x: 636, y: 354 },
+  hot_springs: { x: 556, y: 436 },
 
-  // Bangkok
-  kbv_origin: { x: 640, y: 428 },
-  bkk: { x: 640, y: 262 },
-  conrad: { x: 472, y: 242 },
-  golden_mount: { x: 206, y: 158 },
-  yaowarat: { x: 238, y: 304 },
-  pratunam: { x: 376, y: 118 },
-  siam_corridor: { x: 344, y: 206 },
-  skywalk: { x: 284, y: 288 },
-  moon_bar: { x: 356, y: 408 },
-  fridge_bar: { x: 504, y: 372 },
+  // Bangkok — all stops east of Chao Phraya River in true relative positions
+  kbv_origin: { x: 642, y: 428 },
+  bkk: { x: 642, y: 262 },
+  conrad: { x: 458, y: 242 },
+  golden_mount: { x: 222, y: 166 },
+  yaowarat: { x: 244, y: 286 },
+  pratunam: { x: 382, y: 146 },
+  siam_corridor: { x: 362, y: 222 },
+  skywalk: { x: 318, y: 268 },
+  moon_bar: { x: 410, y: 384 },
+  fridge_bar: { x: 506, y: 356 },
 };
 
 const DAYS = [
@@ -219,7 +219,7 @@ const DAYS = [
       {
         place: "railay_walk",
         short: "Walking St",
-        anchor: "e",
+        anchor: "n",
         time: "Lunch",
         name: "Railay Walking Street",
         brief: "Casual lunch at the walking-street stalls.",
@@ -327,7 +327,7 @@ const DAYS = [
       {
         place: "nopparat",
         short: "Sandbar",
-        anchor: "n",
+        anchor: "w",
         time: "~12:52 low tide",
         name: "Nopparat Thara Sandbar",
         brief: "Walk out along the exposed sandbar around the 12:52 low tide.",

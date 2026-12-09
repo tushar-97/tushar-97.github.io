@@ -299,7 +299,7 @@ const DAYS = [
     kicker: "Sunday · Dec 20 · Ao Nang & Krabi Town",
     title: "Slow Ao Nang, massage, sunset & Walking Street",
     summary:
-      "Unscheduled rest morning, lunch & Nopparat Thara sandbar walk at 12:52 low tide, beachfront massage on Soi 17, west-facing sunset drinks in Ao Nang, and dinner at Krabi Town Walking Street.",
+      "Unscheduled rest morning, lunch & Nopparat Thara sandbar walk at 12:52 low tide, afternoon massage at Massage Corner, west-facing sunset drinks in Ao Nang, and dinner at Krabi Town Walking Street.",
     map: "krabi",
     color: "#e05a36",
     soft: "rgba(224, 90, 54, 0.11)",
@@ -322,17 +322,17 @@ const DAYS = [
       },
       {
         place: "massage",
-        short: "Soi 17 Massage",
+        short: "Massage Corner",
         anchor: "e",
         time: "Afternoon",
-        name: "Beach-Facing Massage (Soi Ao Nang 17)",
-        brief: "Open-air stalls along Soi Ao Nang 17 / past Last Fisherman (~300 THB/hr).",
+        name: "Massage Corner (Ao Nang)",
+        brief: "Afternoon massage at Massage Corner (155/17 Ao Nang) before sunset drinks.",
         detail:
           "Unwind after Saturday's Railay scramble and chill before heading to the beach for sunset drinks.",
-        tags: ["~300 THB/hour", "Cash"],
-        mapQuery: "Last Fisherman Bar Ao Nang",
+        tags: ["Massage Corner", "Cash"],
+        mapUrl: "https://maps.app.goo.gl/eMMcr8uQJXYoXPnK7?g_st=ic",
         toNext: { mode: "road" },
-        leg: "Walk · ~5 min along the beach to sunset drinks",
+        leg: "Walk / short hop · head to Ao Nang Beach for sunset drinks",
       },
       {
         place: "fire_show",
@@ -1386,7 +1386,7 @@ function renderPanel(day) {
         body.append(subList);
       }
 
-      if (stop.url || stop.mapQuery) {
+      if (stop.url || stop.mapUrl || stop.mapQuery) {
         const linkRow = document.createElement("div");
         linkRow.className = "map-link-row";
         if (stop.url) {
@@ -1398,10 +1398,10 @@ function renderPanel(day) {
           siteLink.textContent = stop.urlLabel || "Book / Website ↗";
           linkRow.append(siteLink);
         }
-        if (stop.mapQuery) {
+        if (stop.mapUrl || stop.mapQuery) {
           const link = document.createElement("a");
           link.className = "map-link";
-          link.href = gmapsHref(stop.mapQuery);
+          link.href = stop.mapUrl || gmapsHref(stop.mapQuery);
           link.target = "_blank";
           link.rel = "noreferrer";
           link.textContent = "Open in Google Maps ↗";

@@ -392,6 +392,8 @@ const DAYS = [
         detail:
           "Hotel pickup ~07:30 from Ao Nang. Preferred operator is Krabi VIP Tour (max 12 guests, 2,500 THB/person all-in with the 300 THB national park fee included under TOUR INCLUDES = 5,000 THB total for two). The boat crew sequences the islands around the tides; bring dry bag, water sandals, and phone pouch.",
         tags: ["Krabi VIP Tour", "2,500 THB/person all-in", "5,000 THB total", "Dry bag"],
+        url: "https://krabiviptour.com",
+        urlLabel: "krabiviptour.com ↗",
         mapQuery: "Hong Island, Krabi",
         subs: [
           {

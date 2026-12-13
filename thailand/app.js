@@ -728,11 +728,18 @@ const DAYS = [
         anchor: "e",
         time: "Targeted stop · 2F",
         name: "CentralWorld",
-        brief: "Targeted stop, mainly 2nd floor — Quinn, Lyn Around, Jaspal, Kloset. Do not browse the whole mall.",
+        brief: "Targeted stop, mainly 2nd floor — Slip to Sleep, Gentlewoman, Comma And, Quinn, Lyn Around / Jaspal (+ Kloset). Do not browse the whole mall.",
         detail:
-          "Established Thai fashion brands plus air-conditioning. Focus on the 2nd floor (Quinn, Lyn Around, Jaspal, Kloset) rather than trying to cover the whole mall. Walkable to Siam Square and Siam Center.",
-        tags: ["Mainly 2nd floor", "Quinn · Lyn Around", "Jaspal · Kloset", "Aircon"],
+          "Established Thai fashion brands plus air-conditioning. Focus on the 2nd floor rather than trying to cover the whole mall. Walkable to Siam Square and Siam Center.",
+        tags: ["Slip to Sleep", "Gentlewoman", "Comma And", "Quinn · Lyn Around · Jaspal"],
         mapQuery: "CentralWorld, Bangkok",
+        subs: [
+          {
+            name: "Priority stores (ranked)",
+            note: "1. Slip to Sleep · 2. Gentlewoman · 3. Comma And · 4. Quinn · 5. Lyn Around / Jaspal (tied). Also Kloset on 2F.",
+            mapQuery: "CentralWorld, Bangkok",
+          },
+        ],
         toNext: { mode: "road" },
         leg: "Walk · ~7 min west along the skywalk to Siam Square",
       },
@@ -742,11 +749,18 @@ const DAYS = [
         anchor: "s",
         time: "Local fashion · walkable",
         name: "Siam Square",
-        brief: "Open-air lanes, local boutiques & beauty — TRES (Soi 5), Mitr, SOS, Fabrique, EVEANDBOY.",
+        brief: "Open-air lanes, local boutiques & beauty — TRES, Loft Eyes, SOS, Mitr, Matchbox (+ Fabrique, EVEANDBOY).",
         detail:
-          "Main local-fashion stop, but hotter and more scattered than the malls. Key stops: TRES (23 Siam Square Soi 5, 3 floors, 100+ Thai brands, Thu 12:00–21:00), Mitr, SOS, Fabrique, and EVEANDBOY. Walkable from CentralWorld and Siam Center.",
-        tags: ["TRES (Soi 5)", "Mitr · SOS · Fabrique", "EVEANDBOY", "Open-air"],
+          "Main local-fashion stop, but hotter and more scattered than the malls. Walkable from CentralWorld and Siam Center.",
+        tags: ["TRES", "Loft Eyes", "SOS · Mitr", "Matchbox"],
         mapQuery: "Siam Square Soi 5, Bangkok",
+        subs: [
+          {
+            name: "Priority stores (ranked)",
+            note: "1. TRES (23 Siam Square Soi 5, 3 floors, 100+ Thai brands, Thu 12:00–21:00) · 2. Loft Eyes · 3. SOS · 4. Mitr · 5. Matchbox. Also Fabrique and EVEANDBOY.",
+            mapQuery: "Siam Square Soi 5, Bangkok",
+          },
+        ],
         toNext: { mode: "road" },
         leg: "Walk · right across Rama I Rd to Siam Center",
       },

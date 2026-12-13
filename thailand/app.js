@@ -187,7 +187,7 @@ const DAYS = [
     border: "rgba(14, 121, 163, 0.3)",
     tide: "Scooter delivery Sat ~09:00 (sits during class) or ~12:30 after class · Khaothong Hill sunset ~18:14 (arrive ~16:30–17:00) · Walking Street busiest 19:00–21:00.",
     callout:
-      "2-day Sat–Sun scooter rental (Krabi Moto Rentals, 900 THB total) & cooking class seats are not booked yet. Scratch policy unverified — video every panel at pickup.",
+      "2-day Sat–Sun scooter rental (Krabi Moto Rentals, Yamaha XMAX 300, 1,800 THB total) & cooking class seats are not booked yet. Scratch policy unverified — video every panel at pickup.",
     stops: [
       {
         place: "cooking",
@@ -213,12 +213,12 @@ const DAYS = [
         anchor: "e",
         time: "Sat ~09:00 or ~12:30",
         status: "todo",
-        statusLabel: "Not booked · 900 THB (2 days)",
+        statusLabel: "Not booked · 1,800 THB (2 days)",
         name: "Scooter Delivery — Krabi Moto Rentals (Sat–Sun)",
-        brief: "450 THB/day, 2-day min = 900 THB (PCX 160 / NMAX 155); 3,000 THB cash deposit, no passport hold.",
+        brief: "Yamaha XMAX 300 at 900 THB/day, 2-day min = 1,800 THB; 5,000 THB cash deposit, no passport hold.",
         detail:
           "Free Ao Nang delivery/collection 09:00–18:00 (WhatsApp +66 82 427 4094). Delivery Sat ~09:00 (sits during class) or ~12:30 after class; return Sun before 18:00. Scratch policy unverified — video every panel at pickup. Not booked yet.",
-        tags: ["2-day min 900 THB", "3,000 THB deposit", "Video every panel", "Not booked"],
+        tags: ["Yamaha XMAX 300", "900 THB/day (2-day 1,800)", "5,000 THB deposit", "Video every panel"],
         url: "https://www.krabimotorentals.com/",
         urlLabel: "krabimotorentals.com ↗",
         mapQuery: "Krabi Moto Rentals, Ao Nang",
@@ -319,10 +319,10 @@ const DAYS = [
         anchor: "e",
         time: "Before 18:00",
         name: "Return Scooter — Krabi Moto Rentals",
-        brief: "Free Ao Nang collection before 18:00 and instant 3,000 THB cash deposit refund.",
+        brief: "Free Ao Nang collection before 18:00 and instant 5,000 THB cash deposit refund.",
         detail:
           "Wrap up the 2-day Sat–Sun rental before Krabi Moto Rentals' 18:00 closing window so the rest of the evening stays local and walkable.",
-        tags: ["Before 18:00", "Free Ao Nang collection", "3,000 THB deposit back"],
+        tags: ["Before 18:00", "Free Ao Nang collection", "5,000 THB deposit back"],
         mapQuery: "Krabi Moto Rentals, Ao Nang",
         toNext: { mode: "road" },
         leg: "Freshen up · local Ao Nang evening on foot",

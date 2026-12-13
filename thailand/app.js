@@ -333,16 +333,15 @@ const DAYS = [
         anchor: "s",
         time: "Evening · Fire show ~19:00",
         name: "Local Ao Nang Evening: Massage, Sunset Drinks & Fire Show",
-        brief: "Massage Corner (Ao Nang), sunset drinks, and the free ~19:00 Ao Nang Beach fire show.",
+        brief: "Local Ao Nang massage, beachfront sunset drinks, and the free ~19:00 fire show.",
         detail:
-          "Unwind back in Ao Nang with a massage at Massage Corner (155/17 Ao Nang), beachfront sunset drinks (Strawberry Moons / Luna), and the free nightly fire show on the sand around 19:00.",
-        tags: ["Massage Corner", "Sunset drinks", "Free fire show ~19:00"],
-        mapUrl: "https://maps.app.goo.gl/eMMcr8uQJXYoXPnK7?g_st=ic",
+          "Unwind back in Ao Nang with a local massage, beachfront sunset drinks (Strawberry Moons / Luna), and the free nightly fire show on Ao Nang Beach around 19:00.",
+        tags: ["Massage", "Sunset drinks", "Free fire show ~19:00"],
+        mapQuery: "Ao Nang Beach, Krabi",
         subs: [
           {
-            name: "Massage Corner (155/17 Ao Nang)",
-            note: "Local Ao Nang massage stop before sunset drinks.",
-            mapQuery: "Massage Corner, 155/17 Ao Nang, Krabi",
+            name: "Local Ao Nang Massage",
+            note: "Easy walk-in massage in Ao Nang before sunset drinks.",
           },
           {
             name: "Sunset Drinks & Free Fire Show (~19:00)",

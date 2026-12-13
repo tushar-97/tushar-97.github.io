@@ -152,7 +152,7 @@ const DAYS = [
         name: "Ao Nang Airbnb & Essentials Run",
         brief: "Drop bags after 14:00 and pick up water gear before strolling toward the night market.",
         detail:
-          "Grab grippy water sandals, a 10–20L waterproof dry bag, and a waterproof phone pouch ahead of Saturday's Railay longtail and Monday's Hong Islands boat day, then wander along the beach road exploring food and clothing shops on the way.",
+          "Grab grippy water sandals, a 10–20L waterproof dry bag, and a waterproof phone pouch ahead of Monday's Hong Islands boat day and Tuesday's Railay longtail, then wander along the beach road exploring food and clothing shops on the way.",
         tags: ["Water sandals", "10–20L dry bag", "Phone pouch"],
         mapQuery: "Ao Nang, Krabi",
         toNext: { mode: "road", label: "Walk & explore" },
@@ -166,7 +166,7 @@ const DAYS = [
         name: "Ao Nang Landmark Night Market",
         brief: "Walk in for street food, clothing stalls, and a relaxed first evening by the beach.",
         detail:
-          "Easy, low-effort first evening right along the beachfront strip — grab dinner and browse stalls before Saturday's early Railay longtail.",
+          "Easy, low-effort first evening right along the beachfront strip — grab dinner and browse stalls before Saturday's 10:00 cooking class.",
         tags: ["Cash", "Street food", "Clothes & beach"],
         mapQuery: "Ao Nang Landmark Night Market",
       },

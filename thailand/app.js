@@ -277,7 +277,7 @@ const DAYS = [
     kicker: "Sunday · Dec 20 · Krabi Inland & Ao Nang",
     title: "Emerald Pool, Wareerak Hot Spring & Ao Nang evening",
     summary:
-      "Leave ~08:30 for Emerald Pool (~10:00, Blue Pool if open), light hot-spring & massage visit at Wareerak, return the scooter before 18:00, then local Ao Nang massage, sunset drinks, and ~19:00 fire show.",
+      "Leave ~08:30 for Emerald Pool (~10:00, Blue Pool if open), light hot-spring & massage visit at Wareerak, return the scooter before 18:00, then local Ao Nang sunset drinks and ~19:00 fire show.",
     map: "krabi",
     color: "#e05a36",
     soft: "rgba(224, 90, 54, 0.11)",
@@ -331,26 +331,15 @@ const DAYS = [
       },
       {
         place: "fire_show",
-        short: "Massage & Fire Show",
+        short: "Sunset & Fire Show",
         anchor: "s",
         time: "Evening · Fire show ~19:00",
-        name: "Local Ao Nang Evening: Massage, Sunset Drinks & Fire Show",
-        brief: "Local Ao Nang massage, beachfront sunset drinks, and the free ~19:00 fire show.",
+        name: "Local Ao Nang Evening: Sunset Drinks & Fire Show",
+        brief: "Beachfront sunset drinks and the free ~19:00 fire show on Ao Nang Beach.",
         detail:
-          "Unwind back in Ao Nang with a local massage, beachfront sunset drinks (Strawberry Moons / Luna), and the free nightly fire show on Ao Nang Beach around 19:00.",
-        tags: ["Massage", "Sunset drinks", "Free fire show ~19:00"],
+          "Unwind back in Ao Nang with beachfront sunset drinks (Strawberry Moons / Luna) and the free nightly fire show on Ao Nang Beach around 19:00.",
+        tags: ["Sunset drinks", "Free fire show ~19:00"],
         mapQuery: "Ao Nang Beach, Krabi",
-        subs: [
-          {
-            name: "Local Ao Nang Massage",
-            note: "Easy walk-in massage in Ao Nang before sunset drinks.",
-          },
-          {
-            name: "Sunset Drinks & Free Fire Show (~19:00)",
-            note: "Beachfront drinks (Strawberry Moons / Luna) followed by the free nightly fire show on Ao Nang Beach ~19:00.",
-            mapQuery: "Ao Nang Beach, Krabi",
-          },
-        ],
       },
     ],
   },

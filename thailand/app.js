@@ -110,7 +110,6 @@ const PLACES = {
   siam_center: { x: 326, y: 186 },
   siam_square: { x: 342, y: 236 },
   red_sky: { x: 438, y: 192 },
-  nobu: { x: 374, y: 404 },
 };
 
 const DAYS = [
@@ -698,16 +697,16 @@ const DAYS = [
     date: "Thu 24",
     theme: "Bangkok Shopping",
     kicker: "Thursday · Dec 24 · Bangkok",
-    title: "Bangkok shopping, Nobu, Songwat, ICONSIAM & Liu dinner",
+    title: "Bangkok shopping, Songwat, ICONSIAM & Liu dinner",
     summary:
-      "Platinum, CentralWorld, Siam Square & Siam Center (all walkable; MBK skipped), Nobu Bangkok lunch, Songwat Road creative boutiques, ICONSIAM riverfront & 19:00 fountain show, optional Red Sky drinks, and Liu dinner at Conrad on the $100 THC credit.",
+      "Platinum, CentralWorld, Siam Square & Siam Center (all walkable), Songwat Road creative boutiques, ICONSIAM riverfront & 19:00 fountain show, optional Red Sky drinks, and Liu dinner at Conrad on the $100 THC credit.",
     map: "bangkok",
     color: "#9a6412",
     soft: "rgba(154, 100, 18, 0.11)",
     border: "rgba(154, 100, 18, 0.3)",
-    tide: "Nobu lunch 12:00–13:30 (not booked yet) · CentralWorld, Siam Square & Siam Center are all walkable · ICONSIAM fountain show at 19:00 (20:00, 21:00).",
+    tide: "CentralWorld, Siam Square & Siam Center are all walkable · ICONSIAM fountain show at 19:00 (20:00, 21:00).",
     callout:
-      "MBK is skipped. CentralWorld, Siam Square, and Siam Center are all walkable from each other. ICONSIAM shuttle boat is no longer free (fare applies from Si Phraya/Sathorn piers) — direct Grab is simpler from Songwat.",
+      "CentralWorld, Siam Square, and Siam Center are all walkable from each other. ICONSIAM shuttle boat is no longer free (fare applies from Si Phraya/Sathorn piers) — direct Grab is simpler from Songwat.",
     stops: [
       {
         place: "pratunam",
@@ -763,23 +762,7 @@ const DAYS = [
         tags: ["1st floor", "Absolute Siam Store", "FABLAB", "Check Love Bug"],
         mapQuery: "Siam Center, Bangkok",
         toNext: { mode: "road" },
-        leg: "BTS / Grab · ~15–20 min south to The Empire, Sathorn for 12:00 lunch",
-      },
-      {
-        place: "nobu",
-        short: "Nobu Bangkok",
-        anchor: "s",
-        time: "12:00–13:30",
-        status: "todo",
-        statusLabel: "To book · +66 2 407 1654",
-        name: "Nobu Bangkok (The Empire, 57F–58F)",
-        brief: "Lunch Prix Fixe 1,350 THB or Signature Bento Box 1,750 THB (+ 7% tax & 10% service). Reservations required.",
-        detail:
-          "57th–58th floor, The Empire, 1 South Sathorn Road. Not booked yet — reserve ahead by phone at +66 2 407 1654.",
-        tags: ["Prix Fixe 1,350 THB", "Bento 1,750 THB", "+17% tax & service", "Not booked yet"],
-        mapQuery: "Nobu Bangkok, The Empire, 1 South Sathorn Road",
-        toNext: { mode: "road" },
-        leg: "Grab · ~15–20 min northwest to Songwat Road",
+        leg: "Grab / MRT · ~15–20 min southwest to Songwat Road",
       },
       {
         place: "songwat",

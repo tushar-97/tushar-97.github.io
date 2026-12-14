@@ -215,11 +215,33 @@ const DAYS = [
         anchor: "w",
         time: "Morning (~09:30–13:00)",
         name: "North Coast Drive — Breakfast & Tup Kaek / Klong Muang Beach",
-        brief: "Scenic ride north for a relaxed breakfast and chill time on quiet sandy beaches facing the Hong Islands.",
+        brief: "Scenic ride north for beachfront breakfast at Klong Muang and chill time on Tup Kaek Beach.",
         detail:
-          "Cruising up through Klong Muang and Tup Kaek gives you the best actual sandy swimming beaches in north Krabi (Ao Thalane is a mangrove pier, not a sand beach). Grab a leisurely breakfast and chill before heading 15 min north to Ao Thalane.",
-        tags: ["Nice breakfast", "Tup Kaek Beach", "Klong Muang", "Beach chill"],
+          "Cruising up through Klong Muang and Tup Kaek gives you the best actual sandy swimming beaches in north Krabi (Ao Thalane is a mangrove pier, not a sand beach). Grab a leisurely breakfast along Klong Muang, then chill at Tup Kaek Beach before heading 15 min north to Ao Thalane.",
+        tags: ["Klong Muang breakfast", "Tup Kaek Beach", "Beach chill"],
         mapQuery: "Tup Kaek Beach, Krabi",
+        subs: [
+          {
+            name: "The Boat Coffee (Klong Muang Beach · 4.6★)",
+            note: "Opens 08:30–09:00 · beachfront café & kitchen with shady outdoor seating and ocean views.",
+            mapQuery: "The Boat Coffee by The Nine Thipthara Resort, Krabi",
+          },
+          {
+            name: "Balibar On Sunset (Klong Muang Beach · 4.7★)",
+            note: "Beachfront cabanas right on the sand with cooked breakfast (full English & Thai dishes).",
+            mapQuery: "Balibar On Sunset, Klong Muang, Krabi",
+          },
+          {
+            name: "NooN Coffee (36 Klong Muang Beach Rd · 4.9★)",
+            note: "Opens 08:00 · coconut coffee, coconut ice cream coffee & fresh homemade pastries/croissants.",
+            mapQuery: "NooN Coffee, Klong Muang, Krabi",
+          },
+          {
+            name: "Thongyib Thongyod Brunch & Cafe (Khlong Haeng · 4.9★)",
+            note: "Modern brunch café right on the road out of Ao Nang toward Klong Muang.",
+            mapQuery: "Thongyib Thongyod Brunch & Cafe, Krabi",
+          },
+        ],
         toNext: { mode: "road", label: "Scooter · ~15 min" },
         leg: "Scooter · ~15 min north to Ao Thalane Pier for rising-tide kayaking",
       },
@@ -799,7 +821,7 @@ const DAYS = [
           },
           {
             name: "Pottery / Home / Vintage / Objects",
-            note: "Clay Circle / Clay Songwat (ceramics studio & shop — handmade mugs, plates & matcha bowls), Oyster & Things, Road of Cinnamon, Khong Suay, Get Back & Jude Records, Tudi Eyewear, Songgood The Craft Journey.",
+            note: "Clay Circle / Clay Songwat (ceramics studio & shop — handmade mugs, plates & matcha bowls), House of Vintage, Oyster & Things, Road of Cinnamon, Khong Suay, Get Back & Jude Records, Tudi Eyewear, Songgood The Craft Journey.",
             mapQuery: "Song Wat Road, Bangkok",
           },
         ],

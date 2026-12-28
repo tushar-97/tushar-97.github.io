@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo cleanup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262a33; --text:#e7e9ee; --dim:#8b93a3;
+          --accent:#6aa7ff; --red:#ff5d5d; --green:#3ecf8e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background:var(--bg); color:var(--text); display:flex; height:100vh; overflow:hidden; }
+  nav { width:250px; flex:none; background:var(--panel); border-right:1px solid var(--line);
+        padding:18px 10px; overflow:auto; }
+  nav h1 { font-size:16px; margin:0 10px 16px; }
+  nav button { display:flex; justify-content:space-between; width:100%; padding:9px 12px; margin:2px 0;
+               border:0; border-radius:8px; background:none; color:var(--text); cursor:pointer;
+               font:inherit; text-align:left; }
+  nav button:hover { background:#1f232c; }
+  nav button.active { background:#243049; color:#fff; }
+  nav .count { color:var(--dim); font-variant-numeric:tabular-nums; }
+  nav .help { color:var(--dim); font-size:12px; margin:20px 10px; line-height:1.7; }
+  kbd { background:#262a33; border-radius:4px; padding:1px 5px; font-size:11px; color:var(--text); }
+  main { flex:1; overflow:auto; padding:20px 24px 110px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:16px; flex-wrap:wrap; }
+  header h2 { margin:0; font-size:20px; }
+  header .sub { color:var(--dim); }
+  .tools { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  .btn { border:1px solid var(--line); background:#1d212a; color:var(--text); border-radius:8px;
+         padding:7px 12px; cursor:pointer; font:inherit; }
+  .btn:hover { border-color:#3a4150; }
+  .btn.danger { background:var(--red); border-color:var(--red); color:#fff; font-weight:600; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#06122a; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:10px; }
+  .group { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:14px; }
+  .group-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; color:var(--dim); }
+  .group-head .btn { margin-left:auto; }
+  .card { position:relative; border-radius:10px; overflow:hidden; background:#000; cursor:pointer;
+          border:3px solid transparent; aspect-ratio:1; user-select:none; }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; transition:opacity .15s; }
+  .card.marked { border-color:var(--red); }
+  .card.marked img { opacity:.35; }
+  .card.marked::after { content:"✕"; position:absolute; inset:0; display:grid; place-items:center;
+                        font-size:44px; color:var(--red); font-weight:700; pointer-events:none; }
+  .card .meta { position:absolute; left:0; right:0; bottom:0; padding:18px 8px 6px; font-size:11px;
+                background:linear-gradient(transparent, rgba(0,0,0,.85)); color:#dfe3ea; }
+  .badge { position:absolute; top:6px; left:6px; font-size:10px; font-weight:700; padding:2px 6px;
+           border-radius:5px; background:rgba(0,0,0,.7); }
+  .badge.keep { background:var(--green); color:#04140c; }
+  .zoom { position:absolute; top:6px; right:6px; width:26px; height:26px; border-radius:6px; border:0;
+          background:rgba(0,0,0,.6); color:#fff; cursor:zoom-in; opacity:0; transition:opacity .15s; }
+  .card:hover .zoom { opacity:1; }
+  .bar { position:fixed; left:250px; right:0; bottom:0; background:rgba(23,26,33,.97);
+         border-top:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:12px; }
+  .bar .info { font-size:15px; }
+  .bar .info b { color:var(--red); }
+  .bar .spacer { flex:1; }
+  .empty { color:var(--dim); padding:60px 0; text-align:center; font-size:16px; }
+  .more { display:block; margin:16px auto; }
+  #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; z-index:10;
+              align-items:center; justify-content:center; flex-direction:column; gap:10px; }
+  #lightbox.open { display:flex; }
+  #lightbox img, #lightbox video { max-width:92vw; max-height:84vh; }
+  #lightbox .cap { color:var(--dim); }
+  #toast { position:fixed; top:18px; left:50%; transform:translateX(-50%); background:#243049;
+           padding:10px 16px; border-radius:8px; display:none; z-index:20; }
+  input[type=range] { width:140px; }
+</style>
+</head>
+<body>
+<nav>
+  <h1>Photo cleanup</h1>
+  <div id="cats"></div>
+  <div class="help">
+    Click a photo to mark it for deletion.<br>
+    <kbd>Shift</kbd>+click marks a range.<br>
+    <kbd>A</kbd> mark all shown &nbsp; <kbd>U</kbd> unmark all<br>
+    <kbd>Enter</kbd> move marked to trash<br>
+    <kbd>K</kbd> keep everything unmarked<br>
+    <kbd>Esc</kbd> close preview<br><br>
+    Trash is a folder in your library. Nothing is gone until you empty it.
+  </div>
+</nav>
+<main>
+  <header>
+    <h2 id="title"></h2><span class="sub" id="sub"></span>
+    <div class="tools" id="tools"></div>
+  </header>
+  <div id="content"></div>
+</main>
+<div class="bar">
+  <span class="info" id="info"></span>
+  <span class="spacer"></span>
+  <button class="btn" id="keepBtn" title="K">Keep the rest</button>
+  <button class="btn danger" id="trashBtn" title="Enter">Move to trash</button>
+</div>
+<div id="lightbox"><div id="lbBody"></div><div class="cap" id="lbCap"></div></div>
+<div id="toast"></div>
+
+<script>
+const PAGE = 60;
+let cats = [], counts = {}, current = "groups", data = null, shown = 0, blur = 60;
+const marked = new Set(), sizes = new Map();
+let lastClicked = null;
+const $ = s => document.querySelector(s);
+const fmtSize = b => b > 1e9 ? (b/1e9).toFixed(1)+" GB" : b > 1e6 ? (b/1e6).toFixed(1)+" MB" : Math.round(b/1e3)+" KB";
+const isTrash = () => current === "trash";
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  return r.json();
+}
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2500);
+}
+
+async function loadCats() {
+  const r = await api("/api/categories");
+  cats = r.categories; counts = r.counts;
+  $("#cats").innerHTML = cats.map(c =>
+    `<button data-k="${c.key}" class="${c.key===current?"active":""}"><span>${c.title}</span><span class="count">${counts[c.key] ?? ""}</span></button>`).join("");
+  $("#cats").querySelectorAll("button").forEach(b => b.onclick = () => openCat(b.dataset.k));
+}
+
+async function openCat(key) {
+  current = key; marked.clear(); sizes.clear(); shown = 0; lastClicked = null;
+  document.querySelectorAll("#cats button").forEach(b => b.classList.toggle("active", b.dataset.k === key));
+  const cat = cats.find(c => c.key === key);
+  $("#title").textContent = cat ? cat.title : "";
+  $("#content").innerHTML = '<div class="empty">Loading…</div>';
+  data = await api(`/api/category/${key}?blur=${blur}`);
+  renderTools();
+  $("#content").innerHTML = "";
+  renderMore();
+  updateBar();
+}
+
+function renderTools() {
+  const n = data.groups ? data.groups.length : data.items.length;
+  $("#sub").textContent = data.groups ? `${n} groups · best shot pre-selected to keep` : `${n} items`;
+  let html = `<button class="btn" onclick="markAll(true)">Mark all (A)</button>`;
+  if (current === "blurry")
+    html = `<label class="sub">Blur threshold <input type="range" min="10" max="300" value="${blur}"
+            onchange="blur=+this.value; openCat('blurry')"> ${blur}</label>` + html;
+  if (isTrash()) html += `<button class="btn danger" onclick="emptyTrash()">Empty trash</button>`;
+  $("#tools").innerHTML = html;
+  $("#trashBtn").textContent = isTrash() ? "Restore marked" : "Move to trash";
+  $("#trashBtn").className = isTrash() ? "btn primary" : "btn danger";
+  $("#keepBtn").style.display = isTrash() || data.groups ? "none" : "";
+}
+
+function card(it, preMark) {
+  sizes.set(it.id, it.size);
+  if (preMark) marked.add(it.id);
+  const sub = [it.date, fmtSize(it.size), it.kind==="video" && it.duration ? it.duration.toFixed(1)+"s" : "",
+               it.w ? `${it.w}×${it.h}` : ""].filter(Boolean).join(" · ");
+  const badge = it.keep ? '<span class="badge keep">KEEP</span>'
+              : it.kind === "video" ? '<span class="badge">▶ VIDEO</span>'
+              : it.label ? `<span class="badge">${it.label}</span>`
+              : it.live ? '<span class="badge">LIVE</span>' : "";
+  return `<div class="card ${marked.has(it.id)?"marked":""}" data-id="${it.id}" title="${it.name}">
+    <img loading="lazy" src="/thumb/${it.id}">${badge}
+    <button class="zoom" data-zoom="${it.id}">⤢</button>
+    <div class="meta">${sub}</div></div>`;
+}
+
+function renderMore() {
+  const box = $("#content");
+  box.querySelector(".more")?.remove();
+  const list = data.groups || data.items;
+  if (!list.length) { box.innerHTML = '<div class="empty">Nothing here. 🎉</div>'; return; }
+  const slice = list.slice(shown, shown + PAGE);
+  let html = "";
+  if (data.groups) {
+    for (const g of slice)
+      html += `<div class="group" data-gid="${g.gid}"><div class="group-head">${g.items.length} similar${g.items[0].date ? " · " + g.items[0].date : ""}
+        <button class="btn" onclick="keepGroup(${g.gid})">Keep all</button></div>
+        <div class="grid">${g.items.map(it => card(it, !it.keep)).join("")}</div></div>`;
+    box.insertAdjacentHTML("beforeend", html);
+  } else {
+    let grid = box.querySelector(".grid");
+    if (!grid) { box.insertAdjacentHTML("beforeend", '<div class="grid"></div>'); grid = box.querySelector(".grid"); }
+    grid.insertAdjacentHTML("beforeend", slice.map(it => card(it, false)).join(""));
+  }
+  shown += slice.length;
+  if (shown < list.length)
+    box.insertAdjacentHTML("beforeend", `<button class="btn more" onclick="renderMore()">Show more (${list.length - shown} left)</button>`);
+  updateBar();
+}
+
+function visibleIds() { return [...document.querySelectorAll(".card")].map(c => +c.dataset.id); }
+
+function toggle(id, on) {
+  const el = document.querySelector(`.card[data-id="${id}"]`);
+  on = on ?? !marked.has(id);
+  on ? marked.add(id) : marked.delete(id);
+  el?.classList.toggle("marked", on);
+}
+
+function markAll(on) { visibleIds().forEach(id => toggle(id, on)); updateBar(); }
+
+function updateBar() {
+  let bytes = 0; marked.forEach(id => bytes += sizes.get(id) || 0);
+  $("#info").innerHTML = marked.size ? `<b>${marked.size}</b> marked · ${fmtSize(bytes)}` : "Nothing marked";
+}
+
+$("#content").addEventListener("click", e => {
+  const z = e.target.closest("[data-zoom]");
+  if (z) { e.stopPropagation(); return preview(+z.dataset.zoom); }
+  const c = e.target.closest(".card"); if (!c) return;
+  const id = +c.dataset.id;
+  if (e.shiftKey && lastClicked !== null) {
+    const ids = visibleIds(); const a = ids.indexOf(lastClicked), b = ids.indexOf(id);
+    const on = !marked.has(id);
+    ids.slice(Math.min(a,b), Math.max(a,b)+1).forEach(i => toggle(i, on));
+  } else toggle(id);
+  lastClicked = id; updateBar();
+});
+
+function findItem(id) {
+  for (const it of (data.items || data.groups.flatMap(g => g.items))) if (it.id === id) return it;
+}
+function preview(id) {
+  const it = findItem(id);
+  $("#lbBody").innerHTML = it.kind === "video"
+    ? `<video src="/full/${id}" controls autoplay playsinline></video>` : `<img src="/full/${id}">`;
+  $("#lbCap").textContent = `${it.name} · ${it.date} · ${fmtSize(it.size)}${it.camera ? " · " + it.camera : ""} · sharpness ${it.sharp}`;
+  $("#lightbox").classList.add("open");
+}
+function closePreview() { $("#lightbox").classList.remove("open"); $("#lbBody").innerHTML = ""; }
+$("#lightbox").onclick = closePreview;
+
+function removeCards(ids) {
+  const set = new Set(ids);
+  const keepItem = it => !set.has(it.id);
+  if (data.groups) {
+    data.groups.forEach(g => g.items = g.items.filter(keepItem));
+    const gone = data.groups.filter(g => g.items.length < 2).map(g => g.gid);
+    data.groups = data.groups.filter(g => g.items.length >= 2);
+    gone.forEach(gid => { document.querySelector(`.group[data-gid="${gid}"]`)?.remove(); shown--; });
+  } else {
+    data.items = data.items.filter(keepItem);
+    shown -= ids.length;
+  }
+  ids.forEach(id => { document.querySelector(`.card[data-id="${id}"]`)?.remove(); marked.delete(id); });
+  renderTools();
+  if (!(data.groups || data.items).length) renderMore();
+  updateBar();
+}
+
+async function trashMarked() {
+  const ids = [...marked]; if (!ids.length) return;
+  let bytes = 0; ids.forEach(id => bytes += sizes.get(id) || 0);
+  await api(isTrash() ? "/api/restore" : "/api/trash", {ids});
+  if (data.groups) {
+    // Groups you've acted on are done; the kept shot shouldn't keep coming back.
+    const touched = data.groups.filter(g => g.items.some(it => marked.has(it.id)));
+    const kept = touched.flatMap(g => g.items.filter(it => !marked.has(it.id)).map(it => it.id));
+    if (kept.length) await api("/api/keep_group", {ids: kept});
+    touched.forEach(g => document.querySelector(`.group[data-gid="${g.gid}"]`)?.remove());
+    data.groups = data.groups.filter(g => !touched.includes(g));
+    shown -= touched.length; marked.clear(); renderTools(); updateBar();
+    if (!data.groups.length) renderMore();
+  } else removeCards(ids);
+  toast(isTrash() ? `Restored ${ids.length}` : `Moved ${ids.length} to trash · ${fmtSize(bytes)}`);
+  loadCats();
+}
+
+async function keepRest() {
+  if (isTrash() || data.groups) return;
+  const ids = visibleIds().filter(id => !marked.has(id)); if (!ids.length) return;
+  await api("/api/keep_flag", {ids});
+  removeCards(ids);
+  toast(`Kept ${ids.length}`); loadCats();
+}
+
+async function keepGroup(gid) {
+  const g = data.groups.find(g => g.gid === gid); if (!g) return;
+  await api("/api/keep_group", {ids: g.items.map(it => it.id)});
+  g.items.forEach(it => marked.delete(it.id));
+  document.querySelector(`.group[data-gid="${gid}"]`)?.remove();
+  data.groups = data.groups.filter(x => x !== g); shown--;
+  renderTools(); updateBar(); loadCats();
+  if (!data.groups.length) renderMore();
+}
+
+async function emptyTrash() {
+  const n = data.items.length; if (!n) return;
+  const total = data.items.reduce((s, it) => s + it.size, 0);
+  if (!confirm(`Permanently delete ${n} items (${fmtSize(total)})? This cannot be undone.`)) return;
+  const r = await api("/api/empty_trash", {});
+  toast(`Deleted ${r.deleted} files · ${fmtSize(r.bytes)} freed`);
+  openCat("trash"); loadCats();
+}
+
+$("#trashBtn").onclick = trashMarked;
+$("#keepBtn").onclick = keepRest;
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "Escape") return closePreview();
+  if ($("#lightbox").classList.contains("open")) return;
+  if (e.key === "a") markAll(true);
+  else if (e.key === "u") markAll(false);
+  else if (e.key === "Enter") trashMarked();
+  else if (e.key === "k") keepRest();
+});
+
+loadCats().then(() => openCat("groups"));
+</script>
+</body>
+</html>

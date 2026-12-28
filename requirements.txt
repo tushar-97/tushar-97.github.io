@@ -1,0 +1,6 @@
+pillow
+pillow-heif
+numpy
+# optional, for `analyze --smart`:
+# torch
+# transformers

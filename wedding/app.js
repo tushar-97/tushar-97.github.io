@@ -15,24 +15,24 @@
   const slides = [
     {
       cover: true,
-      src: "images/cover.webp",
-      w: 1200,
-      h: 1800,
+      src: "images/cover.webp?v=2",
+      w: 1800,
+      h: 2700,
       alt: "Akanksha and Tushar — Album Cover",
     },
     ...Array.from({ length: SPREAD_COUNT }, (_, idx) => {
       const n = idx + 1;
       return [
         {
-          src: `images/spread-${pad(n)}-l.webp`,
-          w: 1800,
-          h: 1200,
+          src: `images/spread-${pad(n)}-l.webp?v=2`,
+          w: 2700,
+          h: 1800,
           alt: `Wedding album page ${n * 2 - 1}`,
         },
         {
-          src: `images/spread-${pad(n)}-r.webp`,
-          w: 1800,
-          h: 1200,
+          src: `images/spread-${pad(n)}-r.webp?v=2`,
+          w: 2700,
+          h: 1800,
           alt: `Wedding album page ${n * 2}`,
         },
       ];
